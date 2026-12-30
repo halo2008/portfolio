@@ -1,6 +1,8 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { LanguageProvider } from './LanguageContext';
+import ServicePage from './pages/ServicePage';
+import { services } from './data/services';
 import HomePage from './pages/HomePage';
 import SubiektPage from './pages/SubiektPage';
 import type { Language } from './types';
@@ -22,3 +24,10 @@ export const renderSubiekt = (): string =>
     );
 
 export { SUBIEKT_PAGE } from './data/subiekt';
+
+export { services };
+export const renderService = (service: typeof services[number]) => renderToString(
+    <LanguageProvider initialLanguage="pl">
+        <ServicePage service={service} />
+    </LanguageProvider>
+);

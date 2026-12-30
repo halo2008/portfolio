@@ -2,6 +2,7 @@ import { PortfolioContent } from '../types';
 
 // Vite handles this replacement.
 // Note: import.meta.env.BASE_URL is '/cv/' in production.
+const PHONE = "+48 514 541 251";
 const BASE = import.meta.env.BASE_URL;
 
 const asset = (path: string) => {
@@ -120,7 +121,6 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                     tech: ["RAG", "Qdrant", "Gemini AI", "Firebase Auth", "Vector Search"],
                     result: "Secure, isolated environment for experimenting with RAG technology on your own documents.",
                     iconName: 'FlaskConical',
-                    image: asset("img/airag.jpg"),
                     link: '/lab',
                     image: asset("img/airag.webp"),
                     languageBadge: 'en'
@@ -319,6 +319,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             },
             linkedinUrl: "www.linkedin.com/in/konrad-sędkowski-329644176",
             githubUrl: "https://github.com/halo2008",
+            phone: PHONE,
             emailUrl: "konrad.sedkowski@letmework.ai"
         },
         aiChat: {
@@ -339,7 +340,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
         footer: "Konrad Sędkowski. Contracts and VAT invoices: letmework.ai sp. z o.o.",
         home: {
             meta: {
-                title: "Konrad Sędkowski: automation for wholesale and distribution",
+                title: "Business apps and automation | Konrad Sędkowski",
                 skip: "Skip to content",
                 menu: "Menu",
                 navLabel: "Main"
@@ -355,10 +356,11 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 language: { label: "Polski", code: "pl" }
             },
             hero: {
-                title: "Less manual work in wholesale",
-                lead: "I cut manual work around orders, documents and devices in sales and the warehouse. I start with one process and the programs the company already has. The first call, 30 minutes, is free.",
+                title: "Business apps and automation",
+                lead: "I build custom apps and connect systems so your team can stop retyping data. Call me directly about a custom project. I deliver ERP projects with letmework.ai.",
                 primary: "Book a free call",
-                secondary: "See the work",
+                callMe: "Call me",
+                erp: "Ask about ERP",
                 inbox: {
                     label: "Orders-from-email panel: four drafts matched at 91 to 97 percent wait for approval, one matched at 58 percent needs a check",
                     app: "Orders from email",
@@ -446,7 +448,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 link: "Send an email",
                 items: [
                     { question: "Does the company have to change its system?", answer: "No. I start from the programs you use today. I propose a new system only when the analysis shows it is needed, and I say plainly that I co-create it." },
-                    { question: "Who does the company sign the contract with?", answer: "The contract and the VAT invoice come from letmework.ai sp. z o.o. I do the work myself." },
+                    { question: "Who does the company sign the contract with?", answer: "For independent projects, we discuss the scope and terms by phone. For ERP, you sign with letmework.ai sp. z o.o., which issues the VAT invoice." },
                     { question: "How much do the services cost?", answer: "It depends on the scope: a quote for a defined result or an hourly rate." },
                     { question: "What about the company's confidential data?", answer: "We can sign a non-disclosure agreement before the first technical conversation. I ask only for the access the job requires." },
                     { question: "What does the company get after go-live?", answer: "For work made to order: the code and the documentation. For the ERP: a letmework.ai licence. Ongoing support is possible too." }
@@ -462,8 +464,8 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 portraitAlt: "Konrad Sędkowski in a leather jacket, in a server room"
             },
             call: {
-                title: "A free call, 30 minutes",
-                lead: "I read every enquiry myself and reply by email.",
+                title: "Talk to me about ERP",
+                lead: "Interested in ERP or other services from letmework.ai? Tell me how your team works today. The first 30 minutes are free.",
                 form: {
                     name: "Full name",
                     email: "Work email",
@@ -486,7 +488,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 lead: "It is free, and so is the analysis of one process that follows it."
             },
             footer: {
-                lede: "Contracts and VAT invoices are issued by letmework.ai sp. z o.o.",
+                lede: "I deliver ERP projects with letmework.ai sp. z o.o.",
                 columns: ["Offer", "Information", "Contact", "More"],
                 lab: "AI lab",
                 credits: "Photographs: Wikimedia Commons and AI illustrations"
@@ -639,7 +641,6 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                     tech: ["RAG", "Qdrant", "Gemini AI", "Firebase Auth", "Vector Search"],
                     result: "Bezpieczne, izolowane środowisko do eksperymentowania z technologią RAG na własnych dokumentach.",
                     iconName: 'FlaskConical',
-                    image: asset("img/airag.jpg"),
                     link: '/lab',
                     image: asset("img/airag.webp"),
                     languageBadge: 'pl'
@@ -838,6 +839,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             },
             linkedinUrl: "www.linkedin.com/in/konrad-sędkowski-329644176",
             githubUrl: "https://github.com/halo2008",
+            phone: PHONE,
             emailUrl: "konrad.sedkowski@letmework.ai"
         },
         aiChat: {
@@ -858,7 +860,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
         footer: "Konrad Sędkowski. Umowy i faktury VAT: letmework.ai sp. z o.o.",
         home: {
             meta: {
-                title: "Konrad Sędkowski: automatyzacja dla hurtowni i dystrybucji",
+                title: "Aplikacje i automatyzacja dla firm | Konrad Sędkowski",
                 skip: "Przejdź do treści",
                 menu: "Menu",
                 navLabel: "Główna"
@@ -874,10 +876,11 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 language: { label: "English", code: "en" }
             },
             hero: {
-                title: "Mniej ręcznej pracy w hurtowni",
-                lead: "Ograniczam ręczną pracę przy zamówieniach, dokumentach i urządzeniach w sprzedaży i magazynie. Zaczynam od jednego procesu i programów, które firma już ma. Pierwsza rozmowa, 30 minut, jest bezpłatna.",
+                title: "Aplikacje i automatyzacja dla firm",
+                lead: "Tworzę aplikacje na zamówienie i łączę systemy, żeby Twój zespół nie musiał przepisywać danych. W sprawie indywidualnego projektu zadzwoń do mnie. Wdrożenia ERP prowadzę z letmework.ai.",
                 primary: "Umów bezpłatną rozmowę",
-                secondary: "Zobacz realizacje",
+                callMe: "Zadzwoń",
+                erp: "Zapytaj o ERP",
                 inbox: {
                     label: "Panel zamówień z maili: cztery propozycje z pewnością dopasowania od 91 do 97 procent czekają na zatwierdzenie, jedna z pewnością 58 procent jest do sprawdzenia",
                     app: "Zamówienia z maili",
@@ -965,7 +968,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 link: "Napisz e-mail",
                 items: [
                     { question: "Czy firma musi zmieniać system?", answer: "Nie. Zaczynam od programów, których używacie dziś. Nowy system proponuję tylko, gdy analiza pokaże, że jest potrzebny, i mówię wprost, że go współtworzę." },
-                    { question: "Z kim firma podpisuje umowę?", answer: "Umowę i fakturę VAT wystawia letmework.ai sp. z o.o. Prace wykonuję osobiście." },
+                    { question: "Z kim firma podpisuje umowę?", answer: "Przy projektach indywidualnych zakres i warunki omawiamy telefonicznie. Przy wdrożeniu ERP umowę zawierasz z letmework.ai sp. z o.o., która wystawia fakturę VAT." },
                     { question: "Ile kosztują usługi?", answer: "Zależy od zakresu: wycena za konkretny efekt albo stawka godzinowa." },
                     { question: "Co z poufnością danych firmy?", answer: "Przed pierwszą rozmową techniczną możemy podpisać umowę o poufności. Proszę tylko o dostępy, których wymaga zlecenie." },
                     { question: "Co firma dostaje po wdrożeniu?", answer: "Przy pracach na zamówienie: kod i dokumentację. Przy ERP: licencję letmework.ai. Możliwe też stałe wsparcie." }
@@ -981,8 +984,8 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 portraitAlt: "Konrad Sędkowski w skórzanej kurtce, w serwerowni"
             },
             call: {
-                title: "Bezpłatna rozmowa, 30 minut",
-                lead: "Każde zapytanie czytam sam i odpisuję mailem.",
+                title: "Porozmawiajmy o ERP",
+                lead: "Chcesz wdrożyć ERP lub omówić inne usługi letmework.ai? Opisz, jak dziś pracuje Twój zespół. Pierwsze 30 minut rozmowy jest bezpłatne.",
                 form: {
                     name: "Imię i nazwisko",
                     email: "E-mail firmowy",
@@ -1005,7 +1008,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 lead: "Jest bezpłatna, tak jak analiza jednego procesu, która po niej następuje."
             },
             footer: {
-                lede: "Umowy i faktury VAT wystawia letmework.ai sp. z o.o.",
+                lede: "Wdrożenia ERP realizuję z letmework.ai sp. z o.o.",
                 columns: ["Oferta", "Informacje", "Kontakt", "Więcej"],
                 lab: "Laboratorium AI",
                 credits: "Zdjęcia: Wikimedia Commons i ilustracje AI"
