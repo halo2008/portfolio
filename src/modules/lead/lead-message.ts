@@ -1,6 +1,7 @@
 export interface Lead {
     name: string;
     email: string;
+    phone?: string;
     message: string;
     service?: string;
     language?: string;
@@ -30,6 +31,7 @@ export const formatLeadMessage = (lead: Lead): string =>
         '💼 *New lead from ks-infra.dev*',
         `*Name:* ${escapeSlackText(lead.name)}`,
         `*Email:* ${escapeSlackText(lead.email)}`,
+        ...(lead.phone ? [`*Phone:* ${escapeSlackText(lead.phone)}`] : []),
         `*Service:* ${escapeSlackText(lead.service ?? 'not specified')}`,
         `*Language:* ${lead.language ?? 'unknown'}`,
         `*Source:* ${formatSource(lead)}`,

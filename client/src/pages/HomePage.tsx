@@ -5,22 +5,18 @@ import CookieConsent from '../components/CookieConsent';
 import LeadForm from '../components/LeadForm';
 import OrderInbox from '../components/OrderInbox';
 import WorkPreview, { PREVIEW_KEYS, hasPreview } from '../components/WorkPreview';
-import { ErpAssistant, ErpPicking, ErpPipeline, ErpTracking } from '../components/mockups/ErpMockups';
-import { ERP_MOCKUP } from '../components/mockups/erpMockupData';
 import TrackerPhone from '../components/mockups/TrackerMockups';
 import { TRACKER_MOCKUP } from '../components/mockups/trackerMockupData';
 import { useLanguage } from '../LanguageContext';
-import { withSource } from '../lib/attribution';
+import { trackPhone, withSource } from '../lib/attribution';
 import { Photo, PhotoRow } from '../types';
 
 const KIT_SCRIPTS = ['/assets/system.js', '/assets/motion/motion.js', '/assets/layout/layout.js'];
-const SERVICE_IDS = ['automation', 'assistant', 'cloud', 'devices'];
+const SERVICE_IDS = ['apps', 'automation', 'cloud', 'devices'];
 const HALF_SIZES = '(max-width: 1023px) 100vw, 640px';
-const SERVICE_SIZES = '(max-width: 639px) 300vw, (max-width: 1023px) 100vw, 640px';
+const SERVICE_SIZES = '(max-width: 639px) 180vw, (max-width: 1023px) 100vw, 640px';
 const PHONE_TWO_SCREENS = { '--hm': 2 } as React.CSSProperties;
-const TWO_SCREENS = { '--h': 2, '--hm': 2 } as React.CSSProperties;
 const INBOX_FIT = { '--fit-max': '600px' } as React.CSSProperties;
-const ERP_SCREENS = [ErpPipeline, ErpPicking, ErpTracking, ErpAssistant];
 const PHONE_SCREENS = ['lemyConfirm', 'calls'] as const;
 const THIRD_SIZES = '(max-width: 1023px) 100vw, (min-width: 1280px) 720px, 420px';
 
@@ -57,7 +53,7 @@ const Logo: React.FC<{ name: string }> = ({ name }) => (
     </a>
 );
 
-const Picture: React.FC<{ photo: Photo; sizes: string; eager?: boolean; hidden?: boolean; className?: string; peekFor?: string }> = ({ photo, sizes, eager, hidden, className = 'frame__img', peekFor }) => (
+const Picture: React.FC<{ photo: Photo; sizes: string; hidden?: boolean; className?: string; peekFor?: string }> = ({ photo, sizes, hidden, className = 'frame__img', peekFor }) => (
     <img
         className={className}
         src={photo.src}
@@ -66,7 +62,7 @@ const Picture: React.FC<{ photo: Photo; sizes: string; eager?: boolean; hidden?:
         width={photo.width}
         height={photo.height}
         alt={photo.alt}
-        loading={eager ? undefined : 'lazy'}
+        loading="lazy"
         decoding="async"
         hidden={hidden}
         data-peek-for={peekFor}
@@ -103,7 +99,6 @@ const HomePage: React.FC = () => {
     const { nav, hero, services, product, statement, process, work, faq, about, call, close, footer } = home;
     const [preview, setPreview] = useState<number | null>(null);
     const tel = `tel:${contact.phone.replaceAll(" ", "")}`;
-    const mailto = `mailto:${contact.emailUrl}`;
     const linkedin = `https://${contact.linkedinUrl}`;
 
     useEffect(() => {
@@ -143,13 +138,13 @@ const HomePage: React.FC = () => {
                             </div>
                         </div>
                         <div className="nav__item"><a className="nav__link" href="#work">{nav.work}</a></div>
+                        <div className="nav__item"><a className="nav__link" href="#experience">{nav.approach}</a></div>
                         <div className="nav__item"><a className="nav__link" href="#about">{nav.about}</a></div>
                         <div className="nav__item"><a className="nav__link" href="#questions">{nav.questions}</a></div>
-                        <div className="nav__item"><a className="nav__link" href="#erp">{nav.product}</a></div>
                     </nav>
                     <div className="nav__actions">
                         <a className="nav__link" href={withSource(nav.language.code === 'en' ? '/en/' : '/')} lang={nav.language.code} hrefLang={nav.language.code}>{nav.language.label}</a>
-                        <a className="btn btn--primary" href={tel}>{hero.callMe} {contact.phone}</a>
+                        <a className="btn btn--primary" href={tel} onClick={() => trackPhone(hero.title, 'header')}>{hero.callMe} {contact.phone}</a>
                     </div>
                     <button className="nav__toggle" type="button" aria-expanded="false" aria-label={home.meta.menu}>
                         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -167,9 +162,10 @@ const HomePage: React.FC = () => {
                                 <h1 id="hero-h">{hero.title}</h1>
                                 <p className="hero__lead">{hero.lead}</p>
                                 <div className="btn-row">
-                                    <a className="btn btn--primary" href={tel}>{hero.callMe} {contact.phone}</a>
-                                    <a className="btn btn--secondary" href="#call" onClick={() => selectTopic(product.topic)}>{hero.erp}</a>
+                                    <a className="btn btn--primary" href="#call">{hero.discuss}</a>
+                                    <a className="btn btn--secondary" href="#work">{hero.projects}</a>
                                 </div>
+                                <a className="link" href={tel} onClick={() => trackPhone(hero.title, 'hero')}>{hero.callMe} {contact.phone}</a>
                             </div>
                             <div className="hero__media hero__inbox span-6 start-7">
                                 <div className="stage stage--fade-b">
@@ -199,7 +195,7 @@ const HomePage: React.FC = () => {
                             </ul>
                             <div className="frame frame--photo frame--fill span-6 start-7">
                                 {services.items.map((item, index) => (
-                                    <Picture key={item.title} photo={item.photo} sizes={SERVICE_SIZES} eager hidden={index > 0} peekFor={SERVICE_IDS[index]} />
+                                    <Picture key={item.title} photo={item.photo} sizes={SERVICE_SIZES} hidden={index > 0} peekFor={SERVICE_IDS[index]} />
                                 ))}
                             </div>
                         </div>
@@ -225,15 +221,20 @@ const HomePage: React.FC = () => {
                     </div>
                 </section>
 
-                <section className="section statement" id="experience" aria-label={statement.label}>
+                <section className="section bg-dots" id="experience" aria-labelledby="experience-h">
                     <div className="wrap">
-                        <p className="t-label">{statement.label}</p>
-                        <p className="statement__text">{statement.before}<strong>{statement.strong}</strong>{statement.after}</p>
-                        <div className="facts grid" data-moment="counter-rolls">
-                            {statement.facts.map(fact => (
-                                <div className="span-4" key={fact.value}>
-                                    <p className="t-stat">{fact.value}</p>
-                                    <p>{fact.label}</p>
+                        <div className="section-head">
+                            <h2 id="experience-h">{statement.title}</h2>
+                        </div>
+                        <blockquote className="mail-example">
+                            <p className="t-label">{hero.inbox.app} · {hero.inbox.view}</p>
+                            <p>{hero.inbox.open.mail}</p>
+                        </blockquote>
+                        <div className="facts grid">
+                            {statement.steps.map((step, index) => (
+                                <div className="span-4" key={step}>
+                                    <span className="step-num">{index + 1}</span>
+                                    <p>{step}</p>
                                 </div>
                             ))}
                         </div>
@@ -258,39 +259,23 @@ const HomePage: React.FC = () => {
                     </div>
                 </section>
 
-                <section className="section" id="erp" style={TWO_SCREENS} aria-labelledby="erp-h">
-                    <div className="wrap">
-                        <div className="erp-head">
+                <section className="section" id="erp" aria-labelledby="erp-h">
+                    <div className="wrap erp-mobile grid grid--top">
+                        <div className="span-6">
                             <div className="section-head">
                                 <h2 id="erp-h">{product.title}</h2>
                                 <p>{product.lead}</p>
+                            </div>
+                            <div className="btn-row">
+                                <a className="link" href={withSource('/uslugi/integracje-erp/')}>{product.cta}</a>
                                 <a className="link" href={withSource('/nakladka-subiekt-gt/')}>{product.subiekt}</a>
                             </div>
-                            <div className="tabs" role="tablist" aria-label={product.title}>
-                                {product.tabs.map((tab, index) => (
-                                    <button className="tab" type="button" role="tab" id={`erp-tab-${index}`} aria-controls={`erp-screen-${index}`} aria-selected={index === 0} key={tab}>{tab}</button>
-                                ))}
-                            </div>
                         </div>
-                        {ERP_SCREENS.map((Screen, index) => (
-                            <div className="erp-screen" role="tabpanel" id={`erp-screen-${index}`} aria-labelledby={`erp-tab-${index}`} hidden={index > 0} key={index}>
-                                <Screen data={ERP_MOCKUP[language]} />
+                        {PHONE_SCREENS.map(screen => (
+                            <div className="erp-phone span-3" key={screen}>
+                                <TrackerPhone screen={screen} data={TRACKER_MOCKUP[language]} />
                             </div>
                         ))}
-                        <div className="erp-mobile grid grid--top">
-                            <div className="span-6">
-                                <h3>{product.trackerTitle}</h3>
-                                <p>{product.trackerText}</p>
-                                <div className="btn-row">
-                                    <a className="btn btn--primary" href="#call" onClick={() => selectTopic(product.topic)}>{product.cta}</a>
-                                </div>
-                            </div>
-                            {PHONE_SCREENS.map(screen => (
-                                <div className="erp-phone span-3" key={screen}>
-                                    <TrackerPhone screen={screen} data={TRACKER_MOCKUP[language]} />
-                                </div>
-                            ))}
-                        </div>
                     </div>
                 </section>
 
@@ -300,7 +285,7 @@ const HomePage: React.FC = () => {
                             <div className="section-head">
                                 <h2 id="questions-h">{faq.title}</h2>
                             </div>
-                            <a className="link" href={mailto}>{faq.link}</a>
+                            <a className="link" href="#call">{faq.link}</a>
                         </div>
                         <div className="faq span-6 start-7">
                             {faq.items.map(item => (
@@ -320,6 +305,11 @@ const HomePage: React.FC = () => {
                                 <h2 id="call-h">{call.title}</h2>
                                 <p>{call.lead}</p>
                             </div>
+                        </div>
+                        <div className="lead-form span-6 start-7">
+                            <LeadForm />
+                        </div>
+                        <div className="span-6">
                             <p className="t-label">{process.title}</p>
                             <ol className="steps">
                                 {process.steps.map((step, index) => (
@@ -329,10 +319,6 @@ const HomePage: React.FC = () => {
                                     </li>
                                 ))}
                             </ol>
-                            <a className="link" href={mailto}>{contact.emailUrl}</a>
-                        </div>
-                        <div className="lead-form span-6 start-7">
-                            <LeadForm />
                         </div>
                     </div>
                 </section>
@@ -363,7 +349,7 @@ const HomePage: React.FC = () => {
                         <div className="span-2 footer__col">
                             <h3 className="footer__heading">{footer.columns[2]}</h3>
                             <ul>
-                                <li><a href={tel}>{contact.phone}</a></li>
+                                <li><a href={tel} onClick={() => trackPhone(hero.title, 'footer')}>{contact.phone}</a></li>
                                 <li><a href={linkedin} target="_blank" rel="noopener noreferrer">{contact.buttons.linkedin}</a></li>
                                 <li><a href={contact.githubUrl} target="_blank" rel="noopener noreferrer">{contact.buttons.github}</a></li>
                             </ul>

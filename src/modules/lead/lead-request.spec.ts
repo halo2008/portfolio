@@ -13,6 +13,14 @@ describe('LeadRequestDto', () => {
         await expect(validate(body)).resolves.toMatchObject(body);
     });
 
+    it.each(['+48 500 000 000', '500-000-000', '123456789012345'])('accepts a callback number %s', async phone => {
+        await expect(validate({ ...lead, phone })).resolves.toMatchObject({ phone });
+    });
+
+    it.each(['123', '1234567890123456', '1234567\n<!channel>', '500-000-abc', 500000000])('rejects an invalid phone %p', async phone => {
+        await expect(validate({ ...lead, phone })).rejects.toBeInstanceOf(BadRequestException);
+    });
+
     it('rejects a source longer than 200 characters', async () => {
         await expect(validate({ ...lead, campaign: 'x'.repeat(201) })).rejects.toBeInstanceOf(BadRequestException);
     });
