@@ -8,3 +8,4 @@
 *.log
 *.txt
 !client/public/robots.txt
+client/.wrangler/

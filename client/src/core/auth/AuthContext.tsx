@@ -88,7 +88,7 @@ export const storeUserLanguagePreference = async (
         const user = auth.currentUser;
         if (!user) return;
         const token = await user.getIdToken();
-        await fetch('/api/lab/language', {
+        await fetch(`${import.meta.env.VITE_API_URL || '/api'}/lab/language`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
