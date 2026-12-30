@@ -81,6 +81,12 @@ for (const service of services) {
     });
 }
 
+for (const page of ['lab', 'admin']) {
+    writeFileSync(`dist/${page}.html`, template
+        .replace('<title>', '<meta name="robots" content="noindex" />\n  <title>')
+        .replace(/\s*<link rel="(canonical|alternate)"[^>]*>/g, ''));
+}
+
 writeFileSync('dist/index.html', pl);
 mkdirSync('dist/en', { recursive: true });
 writeFileSync('dist/en/index.html', en);

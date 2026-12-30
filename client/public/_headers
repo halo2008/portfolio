@@ -1,0 +1,13 @@
+/*
+  content-security-policy: default-src 'self';script-src 'self' 'unsafe-inline' https://www.google.com https://www.gstatic.com https://www.googletagmanager.com;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;font-src 'self' https://fonts.gstatic.com;img-src 'self' data: https://grainy-gradients.vercel.app;frame-src 'self' https://www.google.com https://www.recaptcha.net;connect-src 'self' https://api.ks-infra.dev wss://api.ks-infra.dev https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com;base-uri 'self';form-action 'self';frame-ancestors 'self';object-src 'none';script-src-attr 'none';upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+/assets/index-*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/assets/img/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
