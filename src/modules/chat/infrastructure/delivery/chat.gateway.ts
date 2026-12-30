@@ -7,6 +7,8 @@ import {
   OnGatewayDisconnect,
 } from '@nestjs/websockets';
 import { Logger, Inject } from '@nestjs/common';
+import { ThrottlerStorage } from '@nestjs/throttler';
+import { IncomingMessage } from 'http';
 import { Socket } from 'socket.io';
 import { ChatWithAdminKnowledgeUseCase } from '../../application/use-cases/chat-with-admin-knowledge.use-case';
 import { ChatGatewayPort } from '../../domain/ports/chat-gateway.port';
@@ -16,8 +18,47 @@ import { TELEMETRY_PORT, TelemetryPort } from '../../domain/ports/telemetry.port
 import { RagSecurityContext } from '../../../lab/infrastructure/security/security.interceptor';
 import { Server } from 'socket.io';
 import { WebSocketServer } from '@nestjs/websockets';
+import { verifyCaptcha } from '../guards/verify-captcha';
 
-@WebSocketGateway({ cors: { origin: '*' } })
+const SITE_ORIGIN = /^https:\/\/(www\.)?ks-infra\.dev$/;
+const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+const SESSION_ID = /^[\w-]{1,128}$/;
+const MAX_TEXT_LENGTH = 5000;
+const MESSAGES_PER_MINUTE = 10;
+const MINUTE_MS = 60_000;
+
+interface ChatPayload {
+  text: string;
+  sessionId?: string;
+  captcha?: string;
+  language?: 'pl' | 'en';
+}
+
+const isOptionalString = (value: unknown): boolean => value === undefined || typeof value === 'string';
+
+const isChatPayload = (value: unknown): value is ChatPayload => {
+  const payload = value as Partial<ChatPayload> | null | undefined;
+  return typeof payload?.text === 'string'
+    && payload.text.trim().length > 0
+    && payload.text.length <= MAX_TEXT_LENGTH
+    && isOptionalString(payload.sessionId)
+    && (!payload.sessionId || SESSION_ID.test(payload.sessionId))
+    && isOptionalString(payload.captcha)
+    && [undefined, 'pl', 'en'].includes(payload.language);
+};
+
+const isAllowedOrigin = (origin = ''): boolean =>
+  SITE_ORIGIN.test(origin) || (process.env.NODE_ENV !== 'production' && LOCAL_ORIGIN.test(origin));
+
+// The last X-Forwarded-For entry is the one Cloud Run adds, the same as Express "trust proxy" = 1 in main.ts.
+const clientIp = ({ handshake }: Socket): string =>
+  String(handshake.headers['x-forwarded-for'] ?? '').split(',').pop().trim() || handshake.address;
+
+// Socket.IO's "cors" option does not cover the WebSocket transport, so the origin is checked on the handshake.
+@WebSocketGateway({
+  allowRequest: (req: IncomingMessage, done: (error: string | null, allowed: boolean) => void) =>
+    done(null, isAllowedOrigin(req.headers.origin)),
+})
 export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect, ChatGatewayPort {
   @WebSocketServer()
   server: Server;
@@ -33,6 +74,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect, Ch
     private readonly persistence: FirestorePersistenceAdapter,
     private readonly notifier: SlackNotificationAdapter,
     @Inject(TELEMETRY_PORT) private readonly telemetry: TelemetryPort,
+    @Inject(ThrottlerStorage) private readonly throttlerStorage: ThrottlerStorage,
   ) { }
 
   sendMessageToClient(socketId: string, payload: { sender: string; message: string }): void {
@@ -75,11 +117,25 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect, Ch
 
   @SubscribeMessage('messageToServer')
   async handleMessage(
-    @MessageBody() payload: { text: string; sessionId?: string; captcha?: string; language?: 'pl' | 'en' },
+    @MessageBody() payload: unknown,
     @ConnectedSocket() client: Socket,
   ): Promise<void> {
     this.resetInactivityTimeout(client);
+
+    if (!isChatPayload(payload)) {
+      client.emit('messageToClient', { sender: 'System', message: `Invalid message. The limit is ${MAX_TEXT_LENGTH} characters.` });
+      return;
+    }
+
     try {
+      const { isBlocked } = await this.throttlerStorage.increment(
+        `chat-ws:${clientIp(client)}`, MINUTE_MS, MESSAGES_PER_MINUTE, MINUTE_MS, 'chat-ws',
+      );
+      if (isBlocked) {
+        client.emit('messageToClient', { sender: 'System', message: 'Too many messages. Please try again in a minute.' });
+        return;
+      }
+
       const sessionId = payload.sessionId || client.id;
       const token = payload.captcha;
 
@@ -89,16 +145,10 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect, Ch
         return;
       }
 
-      const secretKey = process.env.RECAPTCHA_SECRET_KEY;
-      if (token && secretKey) {
-        const verifyRes = await fetch(`https://www.google.com/recaptcha/api/siteverify?secret=${secretKey}&response=${token}`, { method: 'POST' });
-        const data = await verifyRes.json();
-
-        if (!data.success || data.score < 0.5) {
-          this.logger.warn(`Bot detected for socket ${client.id}. Score: ${data.score}`);
-          client.emit('messageToClient', { sender: 'System', message: 'Suspicious activity detected.' });
-          return;
-        }
+      if (token && !(await verifyCaptcha(token))) {
+        this.logger.warn(`Bot detected for socket ${client.id}`);
+        client.emit('messageToClient', { sender: 'System', message: 'Suspicious activity detected.' });
+        return;
       }
 
       // Human-in-the-loop: check if human mode is active

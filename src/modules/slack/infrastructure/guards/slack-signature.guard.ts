@@ -28,7 +28,7 @@ export class SlackSignatureGuard implements CanActivate {
     private readonly FIVE_MINUTES_IN_SECONDS = 5 * 60;
 
     canActivate(context: ExecutionContext): boolean {
-        const request = context.switchToHttp().getRequest<Request>();
+        const request = context.switchToHttp().getRequest<RawBodyRequest<Request>>();
 
         const signingSecret = process.env.SLACK_SIGNING_SECRET;
         if (!signingSecret) {
@@ -60,11 +60,15 @@ export class SlackSignatureGuard implements CanActivate {
 
         // Compute expected signature
         // Slack sends raw body, we need to use it for signature computation
-        const rawBody = (request as any).rawBody || JSON.stringify(request.body);
-        const sigBaseString = `v0:${timestamp}:${rawBody}`;
+        const { rawBody } = request;
+        if (!rawBody) {
+            this.logger.warn({ ip: request.ip, path: request.path }, 'Missing raw body for Slack signature');
+            throw new ForbiddenException('Invalid Slack signature');
+        }
         const expectedSignature = 'v0=' + crypto
             .createHmac('sha256', signingSecret)
-            .update(sigBaseString, 'utf8')
+            .update(`v0:${timestamp}:`)
+            .update(rawBody)
             .digest('hex');
 
         // Timing-safe comparison to prevent timing attacks

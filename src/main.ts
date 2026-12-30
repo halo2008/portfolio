@@ -1,4 +1,5 @@
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { Logger } from 'nestjs-pino';
@@ -8,7 +9,10 @@ import * as basicAuth from 'express-basic-auth';
 
 async function bootstrap(): Promise<void> {
     try {
-        const app = await NestFactory.create(AppModule, { bufferLogs: true });
+        const app = await NestFactory.create<NestExpressApplication>(AppModule, { bufferLogs: true, rawBody: true });
+
+        // Cloud Run appends the real client address as the last X-Forwarded-For entry; earlier entries come from the client.
+        app.set('trust proxy', 1);
 
         app.useLogger(app.get(Logger));
 
@@ -18,7 +22,6 @@ async function bootstrap(): Promise<void> {
         // Low-level blocker for unwanted crawlers/monitors
         app.use((req: any, res: any, next: any) => {
             const ua = req.headers['user-agent'] || '';
-            const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '';
             const host = req.headers['host'] || '';
             
             // Allow only specific hosts to prevent direct .run.app access from keeping instance alive
@@ -31,7 +34,7 @@ async function bootstrap(): Promise<void> {
             }
 
             const blockedIps = ['74.63.225.228', '64.251.27.142'];
-            const isBlockedIp = blockedIps.some(blocked => ip.includes(blocked));
+            const isBlockedIp = blockedIps.includes(req.ip);
 
             if (ua.includes('UptimeRobot') || isBlockedIp) {
                 return res.status(410).end();
