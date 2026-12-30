@@ -14,7 +14,7 @@ import { Photo, PhotoRow } from '../types';
 const KIT_SCRIPTS = ['/assets/system.js', '/assets/motion/motion.js', '/assets/layout/layout.js'];
 const SERVICE_IDS = ['apps', 'automation', 'cloud', 'devices'];
 const HALF_SIZES = '(max-width: 1023px) 100vw, 640px';
-const SERVICE_SIZES = '(max-width: 639px) 300vw, (max-width: 1023px) 100vw, 640px';
+const SERVICE_SIZES = '(max-width: 639px) 180vw, (max-width: 1023px) 100vw, 640px';
 const PHONE_TWO_SCREENS = { '--hm': 2 } as React.CSSProperties;
 const INBOX_FIT = { '--fit-max': '600px' } as React.CSSProperties;
 const PHONE_SCREENS = ['lemyConfirm', 'calls'] as const;
@@ -53,7 +53,7 @@ const Logo: React.FC<{ name: string }> = ({ name }) => (
     </a>
 );
 
-const Picture: React.FC<{ photo: Photo; sizes: string; eager?: boolean; hidden?: boolean; className?: string; peekFor?: string }> = ({ photo, sizes, eager, hidden, className = 'frame__img', peekFor }) => (
+const Picture: React.FC<{ photo: Photo; sizes: string; hidden?: boolean; className?: string; peekFor?: string }> = ({ photo, sizes, hidden, className = 'frame__img', peekFor }) => (
     <img
         className={className}
         src={photo.src}
@@ -62,7 +62,7 @@ const Picture: React.FC<{ photo: Photo; sizes: string; eager?: boolean; hidden?:
         width={photo.width}
         height={photo.height}
         alt={photo.alt}
-        loading={eager ? undefined : 'lazy'}
+        loading="lazy"
         decoding="async"
         hidden={hidden}
         data-peek-for={peekFor}
@@ -195,7 +195,7 @@ const HomePage: React.FC = () => {
                             </ul>
                             <div className="frame frame--photo frame--fill span-6 start-7">
                                 {services.items.map((item, index) => (
-                                    <Picture key={item.title} photo={item.photo} sizes={SERVICE_SIZES} eager hidden={index > 0} peekFor={SERVICE_IDS[index]} />
+                                    <Picture key={item.title} photo={item.photo} sizes={SERVICE_SIZES} hidden={index > 0} peekFor={SERVICE_IDS[index]} />
                                 ))}
                             </div>
                         </div>
@@ -226,6 +226,10 @@ const HomePage: React.FC = () => {
                         <div className="section-head">
                             <h2 id="experience-h">{statement.title}</h2>
                         </div>
+                        <blockquote className="mail-example">
+                            <p className="t-label">{hero.inbox.app} · {hero.inbox.view}</p>
+                            <p>{hero.inbox.open.mail}</p>
+                        </blockquote>
                         <div className="facts grid">
                             {statement.steps.map((step, index) => (
                                 <div className="span-4" key={step}>

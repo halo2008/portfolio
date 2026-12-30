@@ -409,9 +409,9 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             statement: {
                 title: "How I use AI to develop software",
                 steps: [
-                    "We start with a real example from your business and decide what the app should do and when it needs a human decision.",
+                    "We start with an example. What should the app do when a customer says “the same as last time” and two products match?",
                     "I use AI to compare approaches, write code and prepare tests. I choose the technology and check how the feature works.",
-                    "I show you a working feature and we try it together on the example we agreed on."
+                    "We try the feature together. Here the app enters 500 bags and asks a member of staff to choose the second product."
                 ]
             },
             process: {
@@ -927,9 +927,9 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             statement: {
                 title: "Jak korzystam z AI przy tworzeniu aplikacji",
                 steps: [
-                    "Zaczynam od przykładu z Twojej firmy. Ustalamy, co aplikacja ma zrobić i kiedy powinna poprosić człowieka o decyzję.",
+                    "Zaczynamy od przykładu. Co ma zrobić aplikacja, gdy klient pisze „to co ostatnio”, a w historii są dwa pasujące produkty?",
                     "AI pomaga mi porównywać rozwiązania, pisać kod i przygotowywać testy. To ja wybieram technologię i sprawdzam, jak działa gotowa funkcja.",
-                    "Potem pokazuję Ci działający fragment aplikacji. Sprawdzamy go razem na uzgodnionym przykładzie."
+                    "Wspólnie sprawdzamy efekt. W tym przykładzie aplikacja wpisuje 500 worków, a wybór drugiego produktu zostawia pracownikowi."
                 ]
             },
             process: {

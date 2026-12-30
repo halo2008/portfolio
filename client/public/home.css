@@ -19,6 +19,9 @@
 }
 .lead-form { background: var(--surface); padding: var(--s-7); border-radius: var(--r-lg); }
 @media (min-width: 1280px) { .hero--split:has(.hero__inbox) #hero-h { font-size: clamp(48px, 4vw, 58px); } }
+@media (min-width: 1280px) { main > #experience { min-height: 100svh; } }
+.mail-example { margin: 0 0 var(--s-7); padding: var(--s-5); border-left: 3px solid var(--action); background: var(--surface); }
+.mail-example p + p { font-size: var(--t-lead); margin-top: var(--s-2); }
 #experience > .wrap { display: flex; flex-direction: column; justify-content: center; }
 @media (max-width: 639px) { main > #erp { min-height: 0; height: auto; } }
 .facts > div { display: grid; gap: var(--s-2); align-content: start; }
