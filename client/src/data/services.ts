@@ -12,6 +12,17 @@ export interface Service {
 
 export const services: Service[] = [
     {
+        path: '/uslugi/automatyzacja-hurtowni/', title: 'Automatyzacja hurtowni', preview: 'mailOrders',
+        lead: 'Pomagam hurtowniom ograniczyć przepisywanie zamówień, dokumentów i wyników ważenia. Zaczynam od jednego procesu i programów, których już używacie, także Subiekta GT.',
+        example: 'W Ulamexie sprzęt do magazynu kosztował około 10 tys. zł zamiast około 1 mln zł za gotowy WMS. System obsługuje zespół 120 osób: zamówienia, magazyn z wagami i transport.',
+        faq: [
+            ['Od czego zacząć automatyzację w hurtowni?', 'Od czynności, którą zespół powtarza najczęściej. Zwykle jest to przepisywanie zamówień z maili, przyjęcie dostawy albo wydruk etykiet. Analiza jednego procesu jest bezpłatna.'],
+            ['Czy trzeba wymienić Subiekta GT?', 'Nie. Subiekt może dalej prowadzić dokumenty, a zamówienia, magazyn i transport obsłuży nakładka. Wymaga ona dodatku Sfera i serwera w firmie. Subiekt nexo nie jest obsługiwany.'],
+            ['Czy zamówienia z maili zatwierdza człowiek?', 'Tak. System proponuje pozycje z katalogu, a handlowiec je sprawdza i zatwierdza. Pozycje o niskiej pewności dopasowania są oznaczone do sprawdzenia.'],
+            ['Czy można podłączyć wagę i drukarkę etykiet?', 'Tak, robiłem już oba połączenia. Masa pojazdu trafia do dostawy w ERP, a magazynier drukuje etykiety Zebra z telefonu. Przed wyceną sprawdzam model urządzenia i sposób odczytu.'],
+        ],
+    },
+    {
         path: '/uslugi/aplikacje-na-zamowienie/', title: 'Aplikacje na zamówienie', preview: 'crmApp',
         lead: 'Tworzę aplikacje dla firm, których pracownicy zbierają dane w terenie. Handlowiec zapisuje wynik rozmowy w telefonie, a biuro od razu widzi go w CRM.',
         example: 'Z aplikacji na Androida połączonej z centralą telefoniczną korzysta ponad 50 handlowców. Kierownik widzi historię kontaktów bez zbierania raportów.',

@@ -340,7 +340,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
         footer: "Konrad Sędkowski. Contracts and VAT invoices: letmework.ai sp. z o.o.",
         home: {
             meta: {
-                title: "Business apps and automation | Konrad Sędkowski",
+                title: "Automation and apps for wholesalers | Konrad Sędkowski",
                 skip: "Skip to content",
                 menu: "Menu",
                 navLabel: "Main"
@@ -356,8 +356,8 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 language: { label: "Polski", code: "pl" }
             },
             hero: {
-                title: "Business apps and automation",
-                lead: "I build custom apps and connect systems so your team can stop retyping data. Call me directly about a custom project. I deliver ERP projects with letmework.ai.",
+                title: "Automation and apps for wholesalers and other companies",
+                lead: "I cut the retyping of orders and documents in wholesale companies. I build custom apps and connect the systems you already use. Call me directly about a custom project. I deliver ERP projects with letmework.ai.",
                 primary: "Book a free call",
                 callMe: "Call me",
                 erp: "Ask about ERP",
@@ -464,14 +464,15 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 portraitAlt: "Konrad Sędkowski in a leather jacket, in a server room"
             },
             call: {
-                title: "Talk to me about ERP",
-                lead: "Interested in ERP or other services from letmework.ai? Tell me how your team works today. The first 30 minutes are free.",
+                title: "Tell me what you want to improve",
+                lead: "An app, automation, an integration or an ERP from letmework.ai: tell me how your team works today. I reply by email. The first 30 minutes are free.",
                 form: {
                     name: "Full name",
                     email: "Work email",
                     service: "Subject of the call",
                     serviceOther: "Another subject",
                     analysis: "Free analysis of one process",
+                    app: "Custom app or integration",
                     message: "The problem",
                     nameError: "Write your full name.",
                     emailError: "Write an email address with an @.",
@@ -860,7 +861,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
         footer: "Konrad Sędkowski. Umowy i faktury VAT: letmework.ai sp. z o.o.",
         home: {
             meta: {
-                title: "Aplikacje i automatyzacja dla firm | Konrad Sędkowski",
+                title: "Automatyzacja i aplikacje dla hurtowni | Konrad Sędkowski",
                 skip: "Przejdź do treści",
                 menu: "Menu",
                 navLabel: "Główna"
@@ -876,8 +877,8 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 language: { label: "English", code: "en" }
             },
             hero: {
-                title: "Aplikacje i automatyzacja dla firm",
-                lead: "Tworzę aplikacje na zamówienie i łączę systemy, żeby Twój zespół nie musiał przepisywać danych. W sprawie indywidualnego projektu zadzwoń do mnie. Wdrożenia ERP prowadzę z letmework.ai.",
+                title: "Automatyzacja i aplikacje dla hurtowni i firm",
+                lead: "Ograniczam przepisywanie zamówień i dokumentów w hurtowniach. Tworzę aplikacje na zamówienie i łączę systemy, których już używacie. W sprawie indywidualnego projektu zadzwoń do mnie. Wdrożenia ERP prowadzę z letmework.ai.",
                 primary: "Umów bezpłatną rozmowę",
                 callMe: "Zadzwoń",
                 erp: "Zapytaj o ERP",
@@ -984,14 +985,15 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 portraitAlt: "Konrad Sędkowski w skórzanej kurtce, w serwerowni"
             },
             call: {
-                title: "Porozmawiajmy o ERP",
-                lead: "Chcesz wdrożyć ERP lub omówić inne usługi letmework.ai? Opisz, jak dziś pracuje Twój zespół. Pierwsze 30 minut rozmowy jest bezpłatne.",
+                title: "Opisz, co chcesz usprawnić",
+                lead: "Aplikacja, automatyzacja, integracja czy ERP z letmework.ai: opisz, jak dziś pracuje Twój zespół. Odpiszę mailem. Pierwsze 30 minut rozmowy jest bezpłatne.",
                 form: {
                     name: "Imię i nazwisko",
                     email: "E-mail firmowy",
                     service: "Temat rozmowy",
                     serviceOther: "Inny temat",
                     analysis: "Bezpłatna analiza jednego procesu",
+                    app: "Aplikacja na zamówienie lub integracja",
                     message: "Opis problemu",
                     nameError: "Wpisz imię i nazwisko.",
                     emailError: "Wpisz adres e-mail ze znakiem @.",

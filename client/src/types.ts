@@ -128,6 +128,7 @@ export interface HomeContent {
       service: string;
       serviceOther: string;
       analysis: string;
+      app: string;
       message: string;
       nameError: string;
       emailError: string;

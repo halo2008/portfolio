@@ -60,6 +60,7 @@ export default function ServicePage({ service }: { service: Service }) {
                         ))}
                         <div className="btn-row">
                             <a className="btn btn--primary" href={href}>{action}</a>
+                            {!service.erp && <a className="btn btn--secondary" href={withSource('/#call')}>Opisz projekt w formularzu</a>}
                         </div>
                         <a className="link" href={withSource(service.erp ? '/nakladka-subiekt-gt/' : '/#work')}>
                             {service.erp ? 'Sprawdź nakładkę na Subiekt GT' : 'Zobacz pozostałe realizacje'}

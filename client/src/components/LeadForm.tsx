@@ -88,6 +88,7 @@ const LeadForm: React.FC = () => {
         <select id="lead-service" name="service" defaultValue="">
           <option value="">{form.serviceOther}</option>
           <option value={form.analysis}>{form.analysis}</option>
+          <option value={form.app}>{form.app}</option>
           {content.home.services.items.map(item => (
             <option key={item.title} value={item.title}>{item.title}</option>
           ))}

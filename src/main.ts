@@ -5,6 +5,8 @@ import { Logger } from 'nestjs-pino';
 import helmet from 'helmet';
 import * as compression from 'compression';
 import * as basicAuth from 'express-basic-auth';
+import { resolve } from 'path';
+import { staticNotFound } from './core/static/static-not-found';
 
 async function bootstrap(): Promise<void> {
     try {
@@ -60,6 +62,7 @@ async function bootstrap(): Promise<void> {
                 },
             },
         }));
+        app.use(staticNotFound(resolve(__dirname, 'static')));
         app.useGlobalPipes(new ValidationPipe({
             whitelist: true,
             transform: true,

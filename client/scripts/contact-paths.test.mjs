@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 for (const [language, path, title] of [
-    ['pl', 'index.html', 'Aplikacje i automatyzacja dla firm'],
-    ['en', 'en/index.html', 'Business apps and automation'],
+    ['pl', 'index.html', 'Automatyzacja i aplikacje dla hurtowni'],
+    ['en', 'en/index.html', 'Automation and apps for wholesalers'],
 ]) {
     test(`Prerendered ${language} home separates direct enquiries from ERP`, () => {
         const html = readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8');
@@ -17,12 +17,12 @@ for (const [language, path, title] of [
     });
 }
 
-test('All seven service pages are linked, indexed and prerendered', () => {
+test('All eight service pages are linked, indexed and prerendered', () => {
     const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8');
     const sitemap = read('sitemap.xml');
     const home = read('index.html');
     const paths = [...sitemap.matchAll(/<loc>https:\/\/ks-infra\.dev(\/uslugi\/[^/]+\/)<\/loc>/g)].map(match => match[1]);
-    assert.equal(new Set(paths).size, 7);
+    assert.equal(new Set(paths).size, 8);
     const titles = new Set();
     for (const path of paths) {
         const html = read(path.slice(1) + 'index.html');
@@ -39,5 +39,5 @@ test('All seven service pages are linked, indexed and prerendered', () => {
         assert.ok(html.includes(path.includes('/integracje-erp/') ? '/?topic=erp#call' : 'href="tel:+48514541251"'));
         titles.add(html.match(/<title>(.+?)<\/title>/)[1]);
     }
-    assert.equal(titles.size, 7);
+    assert.equal(titles.size, 8);
 });
