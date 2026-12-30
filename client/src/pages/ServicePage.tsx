@@ -5,7 +5,7 @@ import TrackerPhone from '../components/mockups/TrackerMockups';
 import { TRACKER_MOCKUP } from '../components/mockups/trackerMockupData';
 import type { Service } from '../data/services';
 import { useLanguage } from '../LanguageContext';
-import { withSource } from '../lib/attribution';
+import { trackPhone, withSource } from '../lib/attribution';
 import { loadKit, ServiceLinks } from './HomePage';
 
 export default function ServicePage({ service }: { service: Service }) {
@@ -34,7 +34,7 @@ export default function ServicePage({ service }: { service: Service }) {
                         <h1 id="hero-h">{service.title}</h1>
                         <p className="hero__lead">{service.lead}</p>
                         <div className="btn-row">
-                            <a className="btn btn--primary" href={href}>{action}</a>
+                            <a className="btn btn--primary" href={href} onClick={service.erp ? undefined : () => trackPhone(service.title, 'hero')}>{action}</a>
                             <a className="btn btn--secondary" href="#projekt">Zobacz przykład</a>
                         </div>
                     </div>
@@ -59,7 +59,7 @@ export default function ServicePage({ service }: { service: Service }) {
                             <div className="faq__item" key={question}><h3>{question}</h3><p>{answer}</p></div>
                         ))}
                         <div className="btn-row">
-                            <a className="btn btn--primary" href={href}>{action}</a>
+                            <a className="btn btn--primary" href={href} onClick={service.erp ? undefined : () => trackPhone(service.title, 'example')}>{action}</a>
                             {!service.erp && <a className="btn btn--secondary" href={withSource('/#call')}>Opisz projekt w formularzu</a>}
                         </div>
                         <a className="link" href={withSource(service.erp ? '/nakladka-subiekt-gt/' : '/#work')}>

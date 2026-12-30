@@ -15,8 +15,8 @@ const swap = (html, from, to) => {
 const template = readFileSync('dist/index.html', 'utf8');
 const pl = swap(template, ROOT, `<div id="root"><div data-prerender>${render('pl')}</div></div>`);
 
-const EN_TITLE = 'Automation and apps for wholesalers | Konrad Sędkowski';
-const EN_DESC = 'I automate orders and documents for wholesalers, build custom apps and connect them with ERP systems. The first call is free.';
+const EN_TITLE = 'Custom apps and business automation | Konrad Sędkowski';
+const EN_DESC = 'I build web and mobile apps, automate workflows, integrate systems through APIs and implement AI for businesses. Explore my projects and get in touch.';
 let en = swap(template, ROOT, `<div id="root"><div data-prerender>${render('en')}</div></div>`);
 en = swap(en, '<html lang="pl"', '<html lang="en"');
 en = en.replace(/<title>[^<]*<\/title>/, `<title>${EN_TITLE}</title>`);

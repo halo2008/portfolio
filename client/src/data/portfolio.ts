@@ -340,7 +340,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
         footer: "Konrad Sędkowski. Contracts and VAT invoices: letmework.ai sp. z o.o.",
         home: {
             meta: {
-                title: "Automation and apps for wholesalers | Konrad Sędkowski",
+                title: "Custom apps and business automation | Konrad Sędkowski",
                 skip: "Skip to content",
                 menu: "Menu",
                 navLabel: "Main"
@@ -349,18 +349,19 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 services: "Services",
                 about: "About me",
                 work: "Work",
-                product: "ERP system",
+                approach: "How I work",
                 questions: "Questions",
-                groups: ["AI in the company", "Infrastructure"],
-                hints: ["Orders from emails, no retyping", "Answers from your procedures", "Migration and upkeep", "Scales, cameras, label printers"],
+                groups: ["Software", "Infrastructure"],
+                hints: ["Web and Android", "Documents and AI models", "Deployment and monitoring", "APIs, scales and printers"],
                 language: { label: "Polski", code: "pl" }
             },
             hero: {
-                title: "Automation and apps for wholesalers and other companies",
-                lead: "I cut the retyping of orders and documents in wholesale companies. I build custom apps and connect the systems you already use. Call me directly about a custom project. I deliver ERP projects with letmework.ai.",
-                primary: "Book a free call",
+                title: "I build apps that make running a business easier",
+                lead: "I build web and mobile apps, connect systems and automate paperwork. I also help teams put AI to work.",
+                primary: "Send enquiry",
                 callMe: "Call me",
-                erp: "Ask about ERP",
+                discuss: "Discuss your project",
+                projects: "View projects",
                 inbox: {
                     label: "Orders-from-email panel: four drafts matched at 91 to 97 percent wait for approval, one matched at 58 percent needs a check",
                     app: "Orders from email",
@@ -389,35 +390,29 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 }
             },
             services: {
-                title: "Four automation services",
-                lead: "First I check what can be done in the programs you already use.",
+                title: "Apps, automation and integrations",
+                lead: "Does your team copy data between tools? Do field staff have to call the office for updates? Let’s start with one task that slows you down.",
                 items: [
-                    { title: "Office work automation", text: "An order from an email becomes a draft to approve instead of lines to retype. A local or cloud model, depending on the data.", photo: { src: asset("assets/img/ai-office-automation.webp"), small: asset("assets/img/ai-office-automation-500.webp"), medium: asset("assets/img/ai-office-automation-960.webp"), alt: "A salesperson's hand on a mouse in front of a monitor listing orders from emails, some approved, some waiting", width: 1280, height: 853 } },
-                    { title: "AI assistant built on company documents", text: "Staff ask about a procedure or an offer and get the answer from your documents. The data can stay on your servers.", photo: { src: asset("assets/img/photo-f63536476.webp"), small: asset("assets/img/photo-f63536476-500.webp"), medium: asset("assets/img/photo-f63536476-960.webp"), alt: "Archive shelves holding labelled boxes of documents", width: 1280, height: 903 } },
-                    { title: "Google Cloud for company systems", text: "I move company apps to the cloud and run them: backups, monitoring, a rollback plan.", photo: { src: asset("assets/img/photo-f6212692-960.webp"), small: asset("assets/img/photo-f6212692-500.webp"), medium: asset("assets/img/photo-f6212692-960.webp"), alt: "Rows of server cabinets in a bright data centre hall", width: 960, height: 640 } },
-                    { title: "Devices that write the data themselves", text: "A scale, camera, reader or label printer saves the data on its own: no paper slip, no second entry.", photo: { src: asset("assets/img/photo-f192577777.webp"), small: asset("assets/img/photo-f192577777-500.webp"), medium: asset("assets/img/photo-f192577777-960.webp"), alt: "A touch control panel mounted on a steel machine cabinet", width: 1280, height: 852 } }
+                    { title: "Web and mobile apps", text: "I build web dashboards and Android apps so field staff can check job details and update progress from a phone.", photo: { src: asset("assets/img/ai-office-automation.webp"), small: asset("assets/img/ai-office-automation-500.webp"), medium: asset("assets/img/ai-office-automation-960.webp"), alt: "A salesperson's hand on a mouse in front of a monitor listing orders from emails, some approved, some waiting", width: 1280, height: 853 } },
+                    { title: "Process automation and AI", text: "I automate data extraction from emails and PDFs and build AI assistants that find answers in company documents.", photo: { src: asset("assets/img/photo-f63536476.webp"), small: asset("assets/img/photo-f63536476-500.webp"), medium: asset("assets/img/photo-f63536476-960.webp"), alt: "Archive shelves holding labelled boxes of documents", width: 1280, height: 903 } },
+                    { title: "DevOps and Google Cloud", text: "I set up automated deployments, monitoring and backups using Docker, Kubernetes and CI/CD.", photo: { src: asset("assets/img/photo-f6212692-960.webp"), small: asset("assets/img/photo-f6212692-500.webp"), medium: asset("assets/img/photo-f6212692-960.webp"), alt: "Rows of server cabinets in a bright data centre hall", width: 960, height: 640 } },
+                    { title: "API integrations and IoT devices", text: "I connect apps through APIs and integrate scales, cameras and label printers so data goes straight into your system.", photo: { src: asset("assets/img/photo-f192577777.webp"), small: asset("assets/img/photo-f192577777-500.webp"), medium: asset("assets/img/photo-f192577777-960.webp"), alt: "A touch control panel mounted on a steel machine cabinet", width: 1280, height: 852 } }
                 ]
             },
             product: {
-                title: "An ERP for companies, when programs are not enough",
-                lead: "When the data is spread across programs and spreadsheets, I propose the system I co-create, in one of two forms: in the letmework.ai cloud, with a sales app and the Lemy assistant, or locally on your server as an add-on to Subiekt GT. letmework.ai holds the licence; I roll it out.",
-                tabs: ["Sales", "Warehouse", "Logistics", "AI assistant"],
-                trackerTitle: "A sales app with the Lemy voice assistant",
-                trackerText: "The rep dictates a note after a meeting and Lemy saves it to the customer card after a yes. Calls and texts from new numbers wait to be assigned to a customer with one tap.",
-                cta: "Book a system demo",
+                title: "ERP projects with letmework.ai",
+                lead: "I help develop letmework.ai. If you need sales, warehouse operations and logistics in one system, I can show you the cloud version or the Subiekt GT add-on.",
+                cta: "ERP integrations (PL)",
                 topic: "ERP system and Tracker app",
                 subiekt: "The local version for Subiekt GT"
             },
             statement: {
-                label: "Results from public letmework.ai case studies",
-                before: "I started at the machines: as a mechanic, operator and shift foreman in ceramics factories. That is why I start from how people work, not from technology. The systems I build take ",
-                facts: [
-                    { value: "8×", label: "more regular customers per sales rep at Ulamex: up to 300, eight times more than before" },
-                    { value: "~10k zł", label: "for warehouse hardware at Ulamex, instead of about 1 m zł for an off-the-shelf WMS" },
-                    { value: "8 → 1", label: "tools in Marketstal's order handling, from import to goods receipt" }
-                ],
-                strong: "manual work",
-                after: " off people."
+                title: "How I use AI to develop software",
+                steps: [
+                    "We start with an example. What should the app do when a customer says “the same as last time” and two products match?",
+                    "I use AI to compare approaches, write code and prepare tests. I choose the technology and check how the feature works.",
+                    "We try the feature together. Here the app enters 500 bags and asks a member of staff to choose the second product."
+                ]
             },
             process: {
                 title: "Working together in 4 steps",
@@ -425,12 +420,12 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                     { title: "Free call, 30 minutes", text: "I tell you plainly whether and how I can help." },
                     { title: "Analysis of one process, free", text: "A map of today's work, the places where data is retyped, access to the data and a pilot plan. The result stays with you, even without a further order." },
                     { title: "Pilot or delivery in stages", text: "After each stage you see a working result." },
-                    { title: "Handover and invoice", text: "Documentation, a walkthrough with your team and a VAT invoice from letmework.ai sp. z o.o." }
+                    { title: "Project handover", text: "I hand over the documentation and walk your team through the software." }
                 ]
             },
             work: {
-                title: "6 projects: the problem and the result",
-                lead: "Each one started with a task someone repeated by hand every day.",
+                title: "Selected projects",
+                lead: "From cloud migration to number plate recognition and order processing.",
                 appsTitle: "Apps for sales and the warehouse",
                 open: "See the screen",
                 close: "Close",
@@ -445,42 +440,44 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             },
             faq: {
                 title: "5 questions before the call",
-                link: "Send an email",
+                link: "Ask a question",
                 items: [
                     { question: "Does the company have to change its system?", answer: "No. I start from the programs you use today. I propose a new system only when the analysis shows it is needed, and I say plainly that I co-create it." },
-                    { question: "Who does the company sign the contract with?", answer: "For independent projects, we discuss the scope and terms by phone. For ERP, you sign with letmework.ai sp. z o.o., which issues the VAT invoice." },
+                    { question: "Can we start with one feature?", answer: "Yes. Tell me who does the task and what they need at the end. We can then agree on a first version." },
                     { question: "How much do the services cost?", answer: "It depends on the scope: a quote for a defined result or an hourly rate." },
                     { question: "What about the company's confidential data?", answer: "We can sign a non-disclosure agreement before the first technical conversation. I ask only for the access the job requires." },
-                    { question: "What does the company get after go-live?", answer: "For work made to order: the code and the documentation. For the ERP: a letmework.ai licence. Ongoing support is possible too." }
+                    { question: "What will I receive after launch?", answer: "For a custom app, I hand over the code and documentation. We can also agree on ongoing support." },
                 ]
             },
             about: {
-                title: "Konrad Sędkowski, automation engineer",
+                title: "Konrad Sędkowski, software engineer",
                 paragraphs: [
-                    "Since 2025 I have run the infrastructure and releases of an ERP platform used by many companies. I moved it from rented servers to Google Cloud.",
-                    "In it I built, among other things, single sign-on, online payments with BLIK and invoices, monitoring with alerts and GPS fleet tracking.",
-                    "Before that I spent nearly three years developing the ERP system of a trading company: an app for over 50 salespeople, scales and cameras connected to the system, and an AI sales assistant."
+                    "I started as a mechanic, operator and shift supervisor in ceramics factories. Before I write code, I ask what a typical day looks like for the person using the app.",
+                    "I built an Android app for sales teams, connected scales to cameras and implemented online payments.",
+                    "Since 2025 I have managed infrastructure and releases for an ERP platform that I migrated to Google Cloud.",
                 ],
                 portraitAlt: "Konrad Sędkowski in a leather jacket, in a server room"
             },
             call: {
-                title: "Tell me what you want to improve",
-                lead: "An app, automation, an integration or an ERP from letmework.ai: tell me how your team works today. I reply by email. The first 30 minutes are free.",
+                title: "Tell me about your project",
+                lead: "What would you like to build or improve? Leave your phone number for a call back or I’ll reply by email.",
                 form: {
                     name: "Full name",
                     email: "Work email",
+                    phone: "Phone for a callback (optional)",
+                    phoneError: "Enter 7 to 15 digits. You can use spaces, hyphens and a leading +.",
                     service: "Subject of the call",
                     serviceOther: "Another subject",
                     analysis: "Free analysis of one process",
-                    app: "Custom app or integration",
+                    app: "Android app",
                     message: "The problem",
                     nameError: "Write your full name.",
                     emailError: "Write an email address with an @.",
                     messageError: "Describe the problem in at least 10 characters.",
                     fix: "Fields to fix: {n}.",
                     sending: "Sending",
-                    sent: "Your request for a free call is in. I will reply by email.",
-                    failed: "Sending failed. Write to me directly:",
+                    sent: "Thanks for your enquiry. I’ll be in touch.",
+                    failed: "Sending failed. Please call",
                     privacy: "I use the data from this form only to answer this enquiry."
                 }
             },
@@ -489,7 +486,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 lead: "It is free, and so is the analysis of one process that follows it."
             },
             footer: {
-                lede: "I deliver ERP projects with letmework.ai sp. z o.o.",
+                lede: "Custom apps, automation and integrations for businesses.",
                 columns: ["Offer", "Information", "Contact", "More"],
                 lab: "AI lab",
                 credits: "Photographs: Wikimedia Commons and AI illustrations"
@@ -861,7 +858,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
         footer: "Konrad Sędkowski. Umowy i faktury VAT: letmework.ai sp. z o.o.",
         home: {
             meta: {
-                title: "Automatyzacja i aplikacje dla hurtowni | Konrad Sędkowski",
+                title: "Aplikacje i automatyzacja dla firm | Konrad Sędkowski",
                 skip: "Przejdź do treści",
                 menu: "Menu",
                 navLabel: "Główna"
@@ -870,18 +867,19 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 services: "Usługi",
                 about: "O mnie",
                 work: "Realizacje",
-                product: "System ERP",
+                approach: "Jak pracuję",
                 questions: "Pytania",
-                groups: ["AI w firmie", "Infrastruktura"],
-                hints: ["Zamówienia z maili bez przepisywania", "Odpowiedzi z procedur i instrukcji", "Migracja i utrzymanie systemów", "Wagi, kamery, drukarki etykiet"],
+                groups: ["Oprogramowanie", "Infrastruktura"],
+                hints: ["Przeglądarka i Android", "Dokumenty i modele AI", "Wdrożenia i monitoring", "API, wagi i drukarki"],
                 language: { label: "English", code: "en" }
             },
             hero: {
-                title: "Automatyzacja i aplikacje dla hurtowni i firm",
-                lead: "Ograniczam przepisywanie zamówień i dokumentów w hurtowniach. Tworzę aplikacje na zamówienie i łączę systemy, których już używacie. W sprawie indywidualnego projektu zadzwoń do mnie. Wdrożenia ERP prowadzę z letmework.ai.",
-                primary: "Umów bezpłatną rozmowę",
+                title: "Tworzę aplikacje, które ułatwiają prowadzenie firmy",
+                lead: "Projektuję aplikacje webowe i mobilne. Łączę systemy i wdrażam AI do pracy z dokumentami.",
+                primary: "Wyślij zapytanie",
                 callMe: "Zadzwoń",
-                erp: "Zapytaj o ERP",
+                discuss: "Porozmawiajmy o projekcie",
+                projects: "Zobacz realizacje",
                 inbox: {
                     label: "Panel zamówień z maili: cztery propozycje z pewnością dopasowania od 91 do 97 procent czekają na zatwierdzenie, jedna z pewnością 58 procent jest do sprawdzenia",
                     app: "Zamówienia z maili",
@@ -910,35 +908,29 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 }
             },
             services: {
-                title: "Cztery usługi automatyzacji",
-                lead: "Najpierw sprawdzam, co da się zrobić w programach, których już używacie.",
+                title: "Aplikacje, automatyzacja i integracje",
+                lead: "Przepisujecie dane między programami? Ekipa w terenie czeka na informacje z biura? Pokaż mi, gdzie tracicie czas.",
                 items: [
-                    { title: "Automatyzacja pracy biurowej", text: "Zamówienie z maila zamienia się w propozycję do zatwierdzenia zamiast w przepisywanie. Model lokalny albo chmurowy, zależnie od danych.", photo: { src: asset("assets/img/ai-office-automation.webp"), small: asset("assets/img/ai-office-automation-500.webp"), medium: asset("assets/img/ai-office-automation-960.webp"), alt: "Dłoń handlowca na myszce przed monitorem z listą zamówień z maili, część zatwierdzona, część czeka", width: 1280, height: 853 } },
-                    { title: "Asystent AI z dokumentów firmy", text: "Pracownik pyta o procedurę albo ofertę i dostaje odpowiedź z dokumentów firmy. Dane mogą zostać na Waszych serwerach.", photo: { src: asset("assets/img/photo-f63536476.webp"), small: asset("assets/img/photo-f63536476-500.webp"), medium: asset("assets/img/photo-f63536476-960.webp"), alt: "Regały archiwum z opisanymi pudłami dokumentów", width: 1280, height: 903 } },
-                    { title: "Chmura Google dla systemów firmy", text: "Przenoszę aplikacje firmy do chmury i je utrzymuję: kopie zapasowe, monitoring, plan wycofania zmian.", photo: { src: asset("assets/img/photo-f6212692-960.webp"), small: asset("assets/img/photo-f6212692-500.webp"), medium: asset("assets/img/photo-f6212692-960.webp"), alt: "Rzędy szaf serwerowych w jasnej hali centrum danych", width: 960, height: 640 } },
-                    { title: "Urządzenia, które same zapisują dane", text: "Waga, kamera, czytnik albo drukarka etykiet zapisują dane same: bez kartki i bez drugiego wpisywania.", photo: { src: asset("assets/img/photo-f192577777.webp"), small: asset("assets/img/photo-f192577777-500.webp"), medium: asset("assets/img/photo-f192577777-960.webp"), alt: "Panel dotykowy sterowania zamontowany na stalowej szafie maszyny", width: 1280, height: 852 } }
+                    { title: "Aplikacje internetowe i mobilne", text: "Biuro przydziela zlecenia w przeglądarce. Pracownik w terenie aktualizuje ich status z telefonu.", photo: { src: asset("assets/img/ai-office-automation.webp"), small: asset("assets/img/ai-office-automation-500.webp"), medium: asset("assets/img/ai-office-automation-960.webp"), alt: "Dłoń handlowca na myszce przed monitorem z listą zamówień z maili, część zatwierdzona, część czeka", width: 1280, height: 853 } },
+                    { title: "Automatyzacja procesów i AI", text: "Automatyzuję odczyt maili i plików PDF. Tworzę asystentów AI, którzy przeszukują dokumenty firmy.", photo: { src: asset("assets/img/photo-f63536476.webp"), small: asset("assets/img/photo-f63536476-500.webp"), medium: asset("assets/img/photo-f63536476-960.webp"), alt: "Regały archiwum z opisanymi pudłami dokumentów", width: 1280, height: 903 } },
+                    { title: "DevOps i Google Cloud", text: "Konfiguruję automatyczne wdrożenia, monitoring i kopie zapasowe. Pracuję z Dockerem, Kubernetes i CI/CD.", photo: { src: asset("assets/img/photo-f6212692-960.webp"), small: asset("assets/img/photo-f6212692-500.webp"), medium: asset("assets/img/photo-f6212692-960.webp"), alt: "Rzędy szaf serwerowych w jasnej hali centrum danych", width: 960, height: 640 } },
+                    { title: "Integracje API i urządzenia IoT", text: "Łączę aplikacje przez API. Podłączam też wagi, kamery i drukarki etykiet, żeby dane trafiały prosto do systemu.", photo: { src: asset("assets/img/photo-f192577777.webp"), small: asset("assets/img/photo-f192577777-500.webp"), medium: asset("assets/img/photo-f192577777-960.webp"), alt: "Panel dotykowy sterowania zamontowany na stalowej szafie maszyny", width: 1280, height: 852 } }
                 ]
             },
             product: {
-                title: "ERP dla firm, gdy programy już nie wystarczają",
-                lead: "Gdy dane są rozrzucone po programach i arkuszach, proponuję system, który współtworzę, w jednej z dwóch wersji: w chmurze letmework.ai, z aplikacją dla handlowców i asystentem Lemy, albo lokalnie, na Waszym serwerze, jako nakładka na Subiekt GT. Licencję prowadzi letmework.ai, ja go wdrażam.",
-                tabs: ["Sprzedaż", "Magazyn", "Logistyka", "Asystent AI"],
-                trackerTitle: "Aplikacja dla handlowców z asystentem głosowym Lemy",
-                trackerText: "Handlowiec dyktuje notatkę po spotkaniu, a Lemy zapisuje ją w karcie klienta po jego „tak”. Połączenia i SMS-y z nowych numerów czekają na przypisanie do klienta jednym dotknięciem.",
-                cta: "Umów pokaz systemu",
+                title: "Wdrożenia ERP z letmework.ai",
+                lead: "Współtworzę system letmework.ai. Jeśli chcesz połączyć sprzedaż, magazyn i logistykę, mogę pokazać Ci wersję w chmurze lub nakładkę na Subiekta GT.",
+                cta: "Integracje ERP",
                 topic: "System ERP i aplikacja Tracker",
                 subiekt: "Wersja lokalna dla Subiekta GT"
             },
             statement: {
-                label: "Wyniki z publicznych case study letmework.ai",
-                before: "Zaczynałem przy maszynach: jako mechanik, operator i mistrz zmiany w fabrykach ceramiki. Dlatego zaczynam od tego, jak pracują ludzie, a nie od technologii. Systemy, które buduję, zdejmują z ludzi ",
-                facts: [
-                    { value: "8×", label: "więcej stałych klientów na handlowca w Ulamexie: do 300, osiem razy więcej niż wcześniej" },
-                    { value: "ok. 10 tys. zł", label: "za sprzęt do magazynu w Ulamexie, zamiast ok. 1 mln zł za gotowy WMS" },
-                    { value: "8 → 1", label: "narzędzi w obsłudze zamówienia w Marketstal, od importu po przyjęcie" }
-                ],
-                strong: "ręczną pracę",
-                after: "."
+                title: "Jak korzystam z AI przy tworzeniu aplikacji",
+                steps: [
+                    "Zaczynamy od przykładu. Co ma zrobić aplikacja, gdy klient pisze „to co ostatnio”, a w historii są dwa pasujące produkty?",
+                    "AI pomaga mi porównywać rozwiązania, pisać kod i przygotowywać testy. To ja wybieram technologię i sprawdzam, jak działa gotowa funkcja.",
+                    "Wspólnie sprawdzamy efekt. W tym przykładzie aplikacja wpisuje 500 worków, a wybór drugiego produktu zostawia pracownikowi."
+                ]
             },
             process: {
                 title: "Współpraca w 4 krokach",
@@ -946,12 +938,12 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                     { title: "Bezpłatna rozmowa, 30 minut", text: "Mówię wprost, czy i jak mogę pomóc." },
                     { title: "Analiza jednego procesu, bezpłatnie", text: "Mapa obecnej pracy, miejsca ręcznego przepisywania, dostęp do danych i plan pilotażu. Wynik zostaje u Was, nawet bez dalszego zlecenia." },
                     { title: "Pilotaż albo wdrożenie etapami", text: "Po każdym etapie widzisz działający wynik." },
-                    { title: "Przekazanie i faktura", text: "Dokumentacja, omówienie z Twoim zespołem i faktura VAT od letmework.ai sp. z o.o." }
+                    { title: "Przekazanie projektu", text: "Przekazuję dokumentację i pokazuję zespołowi, jak korzystać z rozwiązania." }
                 ]
             },
             work: {
-                title: "6 realizacji: problem i wynik",
-                lead: "Każda zaczynała się od czynności, którą ktoś codziennie powtarzał ręcznie.",
+                title: "Wybrane realizacje",
+                lead: "Od przeniesienia aplikacji do chmury po odczyt tablic rejestracyjnych i analizę zamówień.",
                 appsTitle: "Aplikacje dla handlowców i magazynu",
                 open: "Zobacz ekran",
                 close: "Zamknij",
@@ -966,42 +958,44 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             },
             faq: {
                 title: "5 pytań przed rozmową",
-                link: "Napisz e-mail",
+                link: "Zadaj pytanie",
                 items: [
                     { question: "Czy firma musi zmieniać system?", answer: "Nie. Zaczynam od programów, których używacie dziś. Nowy system proponuję tylko, gdy analiza pokaże, że jest potrzebny, i mówię wprost, że go współtworzę." },
-                    { question: "Z kim firma podpisuje umowę?", answer: "Przy projektach indywidualnych zakres i warunki omawiamy telefonicznie. Przy wdrożeniu ERP umowę zawierasz z letmework.ai sp. z o.o., która wystawia fakturę VAT." },
+                    { question: "Czy mogę zacząć od jednej funkcji?", answer: "Tak. Opisz jedną czynność, kto ją wykonuje i co ma być gotowe na końcu. Na tej podstawie ustalimy zakres pierwszej wersji." },
                     { question: "Ile kosztują usługi?", answer: "Zależy od zakresu: wycena za konkretny efekt albo stawka godzinowa." },
                     { question: "Co z poufnością danych firmy?", answer: "Przed pierwszą rozmową techniczną możemy podpisać umowę o poufności. Proszę tylko o dostępy, których wymaga zlecenie." },
-                    { question: "Co firma dostaje po wdrożeniu?", answer: "Przy pracach na zamówienie: kod i dokumentację. Przy ERP: licencję letmework.ai. Możliwe też stałe wsparcie." }
+                    { question: "Co dostanę po wdrożeniu aplikacji?", answer: "Przy aplikacji na zamówienie przekazuję kod i dokumentację. Możemy też ustalić zakres dalszego wsparcia." },
                 ]
             },
             about: {
-                title: "Konrad Sędkowski, inżynier od automatyzacji",
+                title: "Konrad Sędkowski, inżynier oprogramowania",
                 paragraphs: [
-                    "Od 2025 roku prowadzę infrastrukturę i wydania platformy ERP, z której korzysta wiele firm. Przeniosłem ją z wynajętych serwerów do chmury Google.",
-                    "Zbudowałem w niej między innymi wspólne logowanie, płatności online z BLIK-iem i fakturami, monitoring z alertami oraz śledzenie GPS floty.",
-                    "Wcześniej przez blisko trzy lata rozwijałem system ERP firmy handlowej: aplikację dla ponad 50 handlowców, połączenie wag i kamer z systemem oraz asystenta sprzedaży opartego na AI."
+                    "Zaczynałem w fabrykach ceramiki jako mechanik, operator i mistrz zmiany. Dlatego zanim napiszę kod, pytam, jak wygląda dzień pracy osoby, która będzie używać aplikacji.",
+                    "Tworzyłem aplikację na Androida dla handlowców, łączyłem wagi z kamerami i wdrażałem płatności online.",
+                    "Od 2025 roku odpowiadam za infrastrukturę i wydania platformy ERP, którą przeniosłem do Google Cloud.",
                 ],
                 portraitAlt: "Konrad Sędkowski w skórzanej kurtce, w serwerowni"
             },
             call: {
-                title: "Opisz, co chcesz usprawnić",
-                lead: "Aplikacja, automatyzacja, integracja czy ERP z letmework.ai: opisz, jak dziś pracuje Twój zespół. Odpiszę mailem. Pierwsze 30 minut rozmowy jest bezpłatne.",
+                title: "Opisz swój projekt",
+                lead: "Co chcesz zbudować lub usprawnić? Jeśli podasz numer, oddzwonię. Bez numeru odpowiem mailem.",
                 form: {
                     name: "Imię i nazwisko",
                     email: "E-mail firmowy",
+                    phone: "Telefon, jeśli mam oddzwonić",
+                    phoneError: "Wpisz od 7 do 15 cyfr. Możesz użyć spacji, łączników i znaku + na początku.",
                     service: "Temat rozmowy",
                     serviceOther: "Inny temat",
                     analysis: "Bezpłatna analiza jednego procesu",
-                    app: "Aplikacja na zamówienie lub integracja",
+                    app: "Aplikacja na Androida",
                     message: "Opis problemu",
                     nameError: "Wpisz imię i nazwisko.",
                     emailError: "Wpisz adres e-mail ze znakiem @.",
                     messageError: "Opisz problem, co najmniej 10 znaków.",
                     fix: "Pola do poprawy: {n}.",
                     sending: "Wysyłam",
-                    sent: "Twoja prośba o bezpłatną rozmowę dotarła. Odpiszę mailem.",
-                    failed: "Nie udało się wysłać. Napisz bezpośrednio:",
+                    sent: "Dziękuję za wiadomość. Skontaktuję się z Tobą.",
+                    failed: "Nie udało się wysłać wiadomości. Zadzwoń pod numer",
                     privacy: "Dane z formularza wykorzystuję wyłącznie do odpowiedzi na to zapytanie."
                 }
             },
@@ -1010,7 +1004,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 lead: "Jest bezpłatna, tak jak analiza jednego procesu, która po niej następuje."
             },
             footer: {
-                lede: "Wdrożenia ERP realizuję z letmework.ai sp. z o.o.",
+                lede: "Aplikacje, automatyzacja i integracje dla firm.",
                 columns: ["Oferta", "Informacje", "Kontakt", "Więcej"],
                 lab: "Laboratorium AI",
                 credits: "Zdjęcia: Wikimedia Commons i ilustracje AI"

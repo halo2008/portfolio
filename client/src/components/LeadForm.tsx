@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import { useLanguage } from '../LanguageContext';
-import { getAttribution } from '../lib/attribution';
+import { getAttribution, trackLead, trackPhone } from '../lib/attribution';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 const CAPTCHA_TIMEOUT_MS = 10000;
@@ -9,21 +9,22 @@ const CAPTCHA_TIMEOUT_MS = 10000;
 const LeadForm: React.FC = () => {
   const { content, language } = useLanguage();
   const { form } = content.home.call;
-  const email = content.contact.emailUrl;
+  const phone = content.contact.phone;
   const { executeRecaptcha } = useGoogleReCaptcha();
   const statusRef = useRef<HTMLParagraphElement>(null);
   const [sending, setSending] = useState(false);
   const inFlight = useRef(false);
 
-  const say = (text: string, withEmail = false) => {
+  const say = (text: string, withPhone = false) => {
     const status = statusRef.current;
     if (!status) return;
     status.textContent = text;
-    if (!withEmail) return;
+    if (!withPhone) return;
     const link = document.createElement('a');
     link.className = 'link';
-    link.href = `mailto:${email}`;
-    link.textContent = email;
+    link.href = `tel:${phone.replaceAll(' ', '')}`;
+    link.textContent = phone;
+    link.onclick = () => trackPhone(content.home.hero.title, 'form_error');
     status.append(' ', link);
   };
 
@@ -51,6 +52,7 @@ const LeadForm: React.FC = () => {
         body: JSON.stringify({
           name: data.get('name'),
           email: data.get('email'),
+          phone: data.get('phone') || undefined,
           message: data.get('message'),
           service: service || undefined,
           language,
@@ -60,7 +62,7 @@ const LeadForm: React.FC = () => {
       });
       if (!response.ok) throw new Error(`Lead request failed: ${response.status}`);
 
-      window.gtag?.('event', 'generate_lead', { service: service || 'other', lead_source: attribution.source ?? 'direct', lead_campaign: attribution.campaign ?? '' });
+      trackLead();
       formElement.reset();
       say(form.sent);
     } catch {
@@ -82,6 +84,12 @@ const LeadForm: React.FC = () => {
         <label htmlFor="lead-email">{form.email}</label>
         <input id="lead-email" name="email" type="email" autoComplete="email" inputMode="email" required maxLength={200} aria-describedby="lead-email-error" />
         <p className="field__error" id="lead-email-error" hidden>{form.emailError}</p>
+      </div>
+      <div className="field field--full">
+        <label htmlFor="lead-phone">{form.phone}</label>
+        <input id="lead-phone" type="tel" name="phone" autoComplete="tel"
+          pattern="\+?[0-9](?:(?: |-)?[0-9]){6,14}" aria-describedby="lead-phone-error" />
+        <p className="field__error" id="lead-phone-error" hidden>{form.phoneError}</p>
       </div>
       <div className="field field--full">
         <label htmlFor="lead-service">{form.service}</label>
