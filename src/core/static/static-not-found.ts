@@ -10,7 +10,8 @@ export const staticNotFound = (root: string) => {
 
     return (req: Request, res: Response, next: NextFunction): void => {
         const isPageRequest = req.method === 'GET' || req.method === 'HEAD';
-        if (!files.size || !isPageRequest || OTHER_HANDLERS.test(req.path) || files.has(req.path) || files.has(posix.join(req.path, 'index.html'))) {
+        const isKnownPage = !req.hostname.startsWith('api.') && (files.has(req.path) || files.has(posix.join(req.path, 'index.html')));
+        if (!files.size || !isPageRequest || OTHER_HANDLERS.test(req.path) || isKnownPage) {
             next();
             return;
         }

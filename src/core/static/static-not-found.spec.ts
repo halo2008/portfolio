@@ -28,6 +28,17 @@ describe('staticNotFound', () => {
         expect(await get(path)).toEqual({ status: 404, body: '404.html' });
     });
 
+    it('does not serve a second copy of the site on the api host', () => {
+        const res = { status: jest.fn().mockReturnThis(), sendFile: jest.fn() } as any;
+        const next = jest.fn();
+        const visit = (path: string) => staticNotFound(root)({ method: 'GET', hostname: 'api.ks-infra.dev', path } as any, res, next);
+        visit('/');
+        expect(res.status).toHaveBeenCalledWith(404);
+        expect(next).not.toHaveBeenCalled();
+        visit('/api/internal/status');
+        expect(next).toHaveBeenCalledTimes(1);
+    });
+
     it('leaves other methods alone', async () => {
         expect((await get('/missing', 'POST')).status).toBe(200);
     });
