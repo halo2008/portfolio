@@ -99,6 +99,7 @@ const HomePage: React.FC = () => {
     const { nav, hero, services, product, statement, process, work, faq, about, call, close, footer } = home;
     const [preview, setPreview] = useState<number | null>(null);
     const tel = `tel:${contact.phone.replaceAll(" ", "")}`;
+    const [mailbox, domain] = contact.emailUrl.split('@');
     const linkedin = `https://${contact.linkedinUrl}`;
 
     useEffect(() => {
@@ -107,6 +108,20 @@ const HomePage: React.FC = () => {
         if (new URLSearchParams(location.search).get('topic') === 'erp') selectTopic(product.topic);
         loadKit();
     }, [language, home.meta.title, product.topic]);
+
+    useEffect(() => {
+        const hash = location.hash;
+        if (!hash) return;
+        // The consent bar's ResizeObserver adjusts section padding after the first layout.
+        let frame = requestAnimationFrame(() => {
+            frame = requestAnimationFrame(() => {
+                if (location.hash === hash) {
+                    document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+                }
+            });
+        });
+        return () => cancelAnimationFrame(frame);
+    }, []);
 
     return (
         <>
@@ -265,6 +280,8 @@ const HomePage: React.FC = () => {
                             <div className="section-head">
                                 <h2 id="erp-h">{product.title}</h2>
                                 <p>{product.lead}</p>
+                                <ul>{product.results.map(result => <li key={result}>{result}</li>)}</ul>
+                                <small>{product.source}</small>
                             </div>
                             <div className="btn-row">
                                 <a className="link" href={withSource('/uslugi/integracje-erp/')}>{product.cta}</a>
@@ -350,6 +367,7 @@ const HomePage: React.FC = () => {
                             <h3 className="footer__heading">{footer.columns[2]}</h3>
                             <ul>
                                 <li><a href={tel} onClick={() => trackPhone(hero.title, 'footer')}>{contact.phone}</a></li>
+                                <li><a href={`mailto:${contact.emailUrl}`}>{mailbox}@<wbr />{domain}</a></li>
                                 <li><a href={linkedin} target="_blank" rel="noopener noreferrer">{contact.buttons.linkedin}</a></li>
                                 <li><a href={contact.githubUrl} target="_blank" rel="noopener noreferrer">{contact.buttons.github}</a></li>
                             </ul>

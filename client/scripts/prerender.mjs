@@ -15,11 +15,18 @@ const swap = (html, from, to) => {
 const template = readFileSync('dist/index.html', 'utf8');
 const pl = swap(template, ROOT, `<div id="root"><div data-prerender>${render('pl')}</div></div>`);
 
-const EN_TITLE = 'Custom apps and business automation | Konrad Sędkowski';
-const EN_DESC = 'I build web and mobile apps, automate workflows, integrate systems through APIs and implement AI for businesses. Explore my projects and get in touch.';
+const EN_TITLE = 'Apps and automation for wholesalers and businesses | Konrad Sędkowski';
+const EN_DESC = 'I build web and mobile apps for wholesalers and other businesses. I automate workflows, integrate systems via APIs and implement AI. Explore my projects.';
 let en = swap(template, ROOT, `<div id="root"><div data-prerender>${render('en')}</div></div>`);
 en = swap(en, '<html lang="pl"', '<html lang="en"');
 en = en.replace(/<title>[^<]*<\/title>/, `<title>${EN_TITLE}</title>`);
+en = en.replace(/<script type="application\/ld\+json">(.*?)<\/script>/, (_, json) => {
+    const schema = JSON.parse(json);
+    const service = schema['@graph'].find(node => node['@type'] === 'ProfessionalService');
+    service.name = EN_TITLE;
+    service.url = SITE + '/en/';
+    return `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
+});
 for (const [attr, name, value] of [
     ['name', 'description', EN_DESC],
     ['property', 'og:title', EN_TITLE],

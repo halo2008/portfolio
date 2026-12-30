@@ -140,6 +140,10 @@ footer.closing > .wrap { height: auto; }
 @media (max-width: 1023px) { .footer__top > .footer__brand { grid-column: 1 / -1; margin-bottom: var(--s-6); } }
 .hero--split .hero__inbox { background: transparent; }
 .erp-mobile { align-items: center; }
+.erp-mobile ul { list-style: disc; padding-left: 1.2em; margin-block: var(--s-4) var(--s-2); }
+.erp-mobile li + li { margin-top: var(--s-2); }
+.erp-mobile small { color: var(--muted); font-size: var(--t-small); }
+.footer__col a[href^="mailto:"] { overflow-wrap: anywhere; }
 .erp-phone { display: flex; justify-content: flex-end; }
 .erp-phone .trkm { --trkm-scale: .64; }
 .erp-phone .trkm-buf__card:nth-of-type(n+5) { display: none; }

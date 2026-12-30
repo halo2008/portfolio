@@ -340,7 +340,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
         footer: "Konrad Sędkowski. Contracts and VAT invoices: letmework.ai sp. z o.o.",
         home: {
             meta: {
-                title: "Custom apps and business automation | Konrad Sędkowski",
+                title: "Apps and automation for wholesalers and businesses | Konrad Sędkowski",
                 skip: "Skip to content",
                 menu: "Menu",
                 navLabel: "Main"
@@ -357,7 +357,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             },
             hero: {
                 title: "I build apps that make running a business easier",
-                lead: "I build web and mobile apps, connect systems and automate paperwork. I also help teams put AI to work.",
+                lead: "I build web and mobile apps for wholesalers and other businesses. I connect systems and use AI to automate paperwork.",
                 primary: "Send enquiry",
                 callMe: "Call me",
                 discuss: "Discuss your project",
@@ -401,6 +401,8 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             },
             product: {
                 title: "ERP projects with letmework.ai",
+                results: ["8× as many regular customers per sales rep at Ulamex", "8 → 1 tools for processing an order at Marketstal"],
+                source: "Results from public letmework.ai case studies",
                 lead: "I help develop letmework.ai. If you need sales, warehouse operations and logistics in one system, I can show you the cloud version or the Subiekt GT add-on.",
                 cta: "ERP integrations (PL)",
                 topic: "ERP system and Tracker app",
@@ -465,11 +467,11 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                     name: "Full name",
                     email: "Work email",
                     phone: "Phone for a callback (optional)",
-                    phoneError: "Enter 7 to 15 digits. You can use spaces, hyphens and a leading +.",
+                    phoneError: "Enter 7 to 15 digits. You can use spaces, parentheses, hyphens and a leading +.",
                     service: "Subject of the call",
                     serviceOther: "Another subject",
                     analysis: "Free analysis of one process",
-                    app: "Android app",
+                    app: "Custom app",
                     message: "The problem",
                     nameError: "Write your full name.",
                     emailError: "Write an email address with an @.",
@@ -858,7 +860,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
         footer: "Konrad Sędkowski. Umowy i faktury VAT: letmework.ai sp. z o.o.",
         home: {
             meta: {
-                title: "Aplikacje i automatyzacja dla firm | Konrad Sędkowski",
+                title: "Aplikacje i automatyzacja dla hurtowni i firm | Konrad Sędkowski",
                 skip: "Przejdź do treści",
                 menu: "Menu",
                 navLabel: "Główna"
@@ -875,7 +877,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             },
             hero: {
                 title: "Tworzę aplikacje, które ułatwiają prowadzenie firmy",
-                lead: "Projektuję aplikacje webowe i mobilne. Łączę systemy i wdrażam AI do pracy z dokumentami.",
+                lead: "Projektuję aplikacje webowe i mobilne dla hurtowni i firm. Łączę systemy i wdrażam AI do pracy z dokumentami.",
                 primary: "Wyślij zapytanie",
                 callMe: "Zadzwoń",
                 discuss: "Porozmawiajmy o projekcie",
@@ -919,6 +921,8 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             },
             product: {
                 title: "Wdrożenia ERP z letmework.ai",
+                results: ["8× więcej stałych klientów na handlowca w Ulamexie", "8 → 1 narzędzi w obsłudze zamówienia w Marketstal"],
+                source: "Wyniki z publicznych case study letmework.ai",
                 lead: "Współtworzę system letmework.ai. Jeśli chcesz połączyć sprzedaż, magazyn i logistykę, mogę pokazać Ci wersję w chmurze lub nakładkę na Subiekta GT.",
                 cta: "Integracje ERP",
                 topic: "System ERP i aplikacja Tracker",
@@ -983,11 +987,11 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                     name: "Imię i nazwisko",
                     email: "E-mail firmowy",
                     phone: "Telefon, jeśli mam oddzwonić",
-                    phoneError: "Wpisz od 7 do 15 cyfr. Możesz użyć spacji, łączników i znaku + na początku.",
+                    phoneError: "Wpisz od 7 do 15 cyfr. Możesz użyć spacji, nawiasów, łączników i znaku + na początku.",
                     service: "Temat rozmowy",
                     serviceOther: "Inny temat",
                     analysis: "Bezpłatna analiza jednego procesu",
-                    app: "Aplikacja na Androida",
+                    app: "Aplikacja na zamówienie",
                     message: "Opis problemu",
                     nameError: "Wpisz imię i nazwisko.",
                     emailError: "Wpisz adres e-mail ze znakiem @.",
