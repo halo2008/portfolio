@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import { useLanguage } from '../LanguageContext';
-import { getAttribution, trackLead } from '../lib/attribution';
+import { getAttribution, trackLead, trackPhone } from '../lib/attribution';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 const CAPTCHA_TIMEOUT_MS = 10000;
@@ -9,21 +9,22 @@ const CAPTCHA_TIMEOUT_MS = 10000;
 const LeadForm: React.FC = () => {
   const { content, language } = useLanguage();
   const { form } = content.home.call;
-  const email = content.contact.emailUrl;
+  const phone = content.contact.phone;
   const { executeRecaptcha } = useGoogleReCaptcha();
   const statusRef = useRef<HTMLParagraphElement>(null);
   const [sending, setSending] = useState(false);
   const inFlight = useRef(false);
 
-  const say = (text: string, withEmail = false) => {
+  const say = (text: string, withPhone = false) => {
     const status = statusRef.current;
     if (!status) return;
     status.textContent = text;
-    if (!withEmail) return;
+    if (!withPhone) return;
     const link = document.createElement('a');
     link.className = 'link';
-    link.href = `mailto:${email}`;
-    link.textContent = email;
+    link.href = `tel:${phone.replaceAll(' ', '')}`;
+    link.textContent = phone;
+    link.onclick = () => trackPhone(content.home.hero.title, 'form_error');
     status.append(' ', link);
   };
 

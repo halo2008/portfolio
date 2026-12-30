@@ -18,7 +18,7 @@
   #call .lead-form { grid-row: 1 / span 2; }
 }
 .lead-form { background: var(--surface); padding: var(--s-7); border-radius: var(--r-lg); }
-.facts { margin-top: var(--s-9); }
+main > :is(#experience, #erp) { height: auto; min-height: 0; }
 .facts > div { display: grid; gap: var(--s-2); align-content: start; }
 .steps { list-style: none; margin: var(--s-4) 0 var(--s-7); padding: 0; display: grid; gap: var(--s-4); }
 .steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }
@@ -28,6 +28,7 @@
 .consent p { max-width: 62ch; }
 @media (min-width: 1024px) and (max-width: 1279px) {
   :is(#work, #work-apps) .grid > .card { grid-column: span 4; }
+  .nav .wrap.nav__bar { width: calc(100% - 64px); gap: var(--s-4); }
 }
 @media (max-width: 1023px) {
   .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); }
@@ -75,8 +76,6 @@ footer.closing { height: auto; min-height: 0; }
 .footer .footer__heading { font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); margin: 0 0 var(--s-4); }
 .hero__inbox { background: var(--ground-bg); }
 .hero__inbox .at-corner { --ay: 0px; }
-.statement__text { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h2); line-height: 1.16; letter-spacing: var(--display-tracking); max-width: 960px; text-wrap: pretty; }
-.statement__text strong { font-weight: inherit; color: var(--accent); }
 .tools { margin-top: var(--s-8); }
 .inbox { width: 600px; }
 .inbox__tabs { display: flex; gap: 4px; padding: 6px 12px; border-bottom: 1px solid var(--u-line); overflow: hidden; }
@@ -135,16 +134,9 @@ footer.closing > .wrap { height: auto; }
 .footer__legal { margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); font-size: 13px; color: var(--muted); }
 @media (max-width: 1023px) { .footer__top > .footer__brand { grid-column: 1 / -1; margin-bottom: var(--s-6); } }
 .hero--split .hero__inbox { background: transparent; }
-.erp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-5) var(--s-7); margin-bottom: var(--s-5); }
-.erp-head .section-head { margin-bottom: 0; max-width: 62ch; }
-.erp-screen .erpm.ui-win { max-width: none; }
-@media (min-width: 560px) { .erp-screen .erpm .erpm__app { height: 620px; } }
-.erp-mobile { margin-top: var(--s-7); }
-.erp-mobile h3 { font: 500 var(--t-lead)/1.4 var(--font-text); letter-spacing: 0; margin-bottom: var(--s-3); }
-.erp-mobile .btn-row { margin-top: var(--s-6); }
+.erp-mobile { align-items: center; }
 .erp-phone { display: flex; justify-content: flex-end; }
 .erp-phone .trkm { --trkm-scale: .64; }
-.erp-screen :is(.erpm-card__party, .erpm-card__title) { white-space: normal; }
 .erp-phone .trkm-buf__card:nth-of-type(n+5) { display: none; }
 @media (max-width: 1023px) { .erp-phone { justify-content: flex-start; margin-top: var(--s-6); } }
 @media (max-width: 639px) { .erp-phone { display: none; } }
@@ -169,7 +161,6 @@ footer.closing > .wrap { height: auto; }
 @media (max-width: 639px) { .cloudm__body { font-size: 12px; padding: 16px; } .cloudm__steps li { grid-template-columns: 16px minmax(0, 1fr); } .cloudm__meta { grid-column: 2; } }
 @media (max-width: 639px) { :is(#work, #work-apps) .card--row > .panel { --p-h: 220px; } }
 .erp-mobile > .span-6 { align-self: stretch; display: flex; flex-direction: column; }
-.erp-mobile > .span-6 > .btn-row { margin-top: auto; padding-top: var(--s-6); }
 @media (min-width: 640px) and (min-height: 860px) { .preview__stage .trkm { --trkm-scale: .9; } }
 @media (max-width: 639px) { #services .frame--fill { height: 720px; } }
 /* AI assistant (AIChat): floating button and panel in the page system */

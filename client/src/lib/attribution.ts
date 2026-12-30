@@ -33,7 +33,7 @@ const consented = (): boolean => {
     }
 };
 
-export const trackPhone = (service: string, placement: 'header' | 'hero' | 'footer' | 'example') => {
+export const trackPhone = (service: string, placement: 'header' | 'hero' | 'footer' | 'example' | 'form_error') => {
     if (consented()) window.gtag?.('event', 'click_phone', { service, placement });
 };
 
