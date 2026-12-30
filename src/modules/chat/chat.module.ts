@@ -1,5 +1,4 @@
 import { Module, forwardRef } from '@nestjs/common';
-import { HttpModule } from '@nestjs/axios';
 
 import { GenerateChatResponseUseCase } from './application/generate-chat-response.use-case';
 import { RelayHumanResponseUseCase } from './application/relay-human-response.use-case';
@@ -35,7 +34,6 @@ import { AdminSettingsService } from '../knowledge/application/services/admin-se
 
 @Module({
   imports: [
-    HttpModule,
     QdrantModule,
     forwardRef(() => SlackModule),
     KnowledgeModule,

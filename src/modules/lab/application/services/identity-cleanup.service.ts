@@ -159,6 +159,10 @@ export class IdentityCleanupService {
                 'Deleted Firebase Auth account',
             );
         } catch (error) {
+            if ((error as { code?: string }).code === 'auth/user-not-found') {
+                this.logger.debug({ userId }, 'Firebase Auth account already absent');
+                return;
+            }
             this.logger.error(
                 { userId, error: (error as Error).message },
                 'Step 2 failed: Could not delete Firebase Auth account',

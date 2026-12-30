@@ -35,7 +35,7 @@ export class LabSessionController {
     async createSession(
         @Req() req: Request,
     ): Promise<{ token: string }> {
-        const ip = this.extractIp(req);
+        const ip = req.ip;
 
         if (!ip) {
             this.logger.warn('Could not determine client IP');
@@ -98,17 +98,6 @@ export class LabSessionController {
             }
             await docRef.update({ expiresAt, createdAt: now });
         }
-    }
-
-    private extractIp(req: Request): string | undefined {
-        const forwarded = req.headers['x-forwarded-for'];
-        if (typeof forwarded === 'string') {
-            return forwarded.split(',')[0].trim();
-        }
-        if (Array.isArray(forwarded) && forwarded.length > 0) {
-            return forwarded[0].split(',')[0].trim();
-        }
-        return req.ip;
     }
 
     private ipToUid(ip: string): string {

@@ -1,11 +1,8 @@
 import { Injectable, CanActivate, ExecutionContext, HttpException, HttpStatus } from '@nestjs/common';
-import { HttpService } from '@nestjs/axios';
-import { firstValueFrom } from 'rxjs';
+import { verifyCaptcha } from './verify-captcha';
 
 @Injectable()
 export class CaptchaGuard implements CanActivate {
-  constructor(private readonly httpService: HttpService) {}
-
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
     const token = request.body.captcha;
@@ -14,14 +11,7 @@ export class CaptchaGuard implements CanActivate {
        throw new HttpException('Captcha missing', HttpStatus.FORBIDDEN);
     }
 
-    const secretKey = process.env.RECAPTCHA_SECRET_KEY;
-    if (!secretKey) return true;
-
-    const { data } = await firstValueFrom(
-      this.httpService.post(`https://www.google.com/recaptcha/api/siteverify?secret=${secretKey}&response=${token}`)
-    );
-
-    if (!data.success || data.score < 0.5) {
+    if (!(await verifyCaptcha(token))) {
       throw new HttpException('Bot detected', HttpStatus.FORBIDDEN);
     }
 
