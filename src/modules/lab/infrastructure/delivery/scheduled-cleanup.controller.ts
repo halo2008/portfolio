@@ -11,7 +11,7 @@ import {
     CleanupReport,
 } from '../../application/services/identity-cleanup.service';
 
-@Controller('api/scheduler')
+@Controller('scheduler')
 @SkipThrottle()
 export class ScheduledCleanupController {
     private readonly logger = new Logger(ScheduledCleanupController.name);
