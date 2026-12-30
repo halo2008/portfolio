@@ -113,7 +113,7 @@ export interface HomeContent {
   };
   hero: { title: string; lead: string; primary: string; callMe: string; discuss: string; projects: string; inbox: Inbox };
   services: { title: string; lead: string; items: PhotoRow[] };
-  product: { title: string; lead: string; cta: string; topic: string; subiekt: string };
+  product: { title: string; lead: string; results: string[]; source: string; cta: string; topic: string; subiekt: string };
   statement: { title: string; steps: string[] };
   process: { title: string; steps: { title: string; text: string }[] };
   work: { title: string; lead: string; appsTitle: string; open: string; close: string; items: PhotoRow[] };

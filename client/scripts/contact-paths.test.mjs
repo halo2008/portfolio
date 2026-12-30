@@ -5,12 +5,20 @@ import { runInNewContext } from 'node:vm';
 import ts from 'typescript';
 
 for (const [language, path, title] of [
-    ['pl', 'index.html', 'Aplikacje i automatyzacja dla firm'],
-    ['en', 'en/index.html', 'Custom apps and business automation'],
+    ['pl', 'index.html', 'Aplikacje i automatyzacja dla hurtowni i firm'],
+    ['en', 'en/index.html', 'Apps and automation for wholesalers and businesses'],
 ]) {
     test(`Prerendered ${language} home separates direct enquiries from ERP`, () => {
         const html = readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8');
         assert.ok(html.includes(`<title>${title} | Konrad Sędkowski</title>`));
+        const audience = language === 'pl' ? 'hurtowni' : 'wholesalers';
+        for (const tag of ['description', 'og:title', 'og:description', 'twitter:title', 'twitter:description']) {
+            const meta = html.split('="' + tag + '"')[1].split('>')[0];
+            assert.ok(meta.includes(audience), tag);
+        }
+        const graph = JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0])['@graph'];
+        assert.equal(graph.find(node => node['@type'] === 'ProfessionalService').name, title + ' | Konrad Sędkowski');
+        assert.ok(html.split('class="hero__lead">')[1].split('.')[0].includes(audience));
         const hero = html.split('id="hero-h"')[1]?.split('</section>')[0] ?? '';
         assert.ok(hero.includes('href="tel:+48514541251"') && hero.includes('+48 514 541 251'));
         assert.match(hero, /href="#call"/);
@@ -21,9 +29,23 @@ for (const [language, path, title] of [
         assert.match(call, /<input[^>]*type="tel"[^>]*name="phone"/);
         assert.ok(call.indexOf('</form>') > 0 && call.indexOf('</form>') < call.indexOf('class="steps"'));
         assert.doesNotMatch(call, /letmework|invoice|faktura/i);
-        assert.match(call, /Android/);
+        const topic = language === 'pl' ? 'Aplikacja na zamówienie' : 'Custom app';
+        assert.ok(call.includes('>' + topic + '</option>'));
+        const footer = html.split('id="contact"')[1];
+        assert.match(footer, /tel:\+48514541251[\s\S]*mailto:konrad.sedkowski@letmework\.ai/);
+        const partner = html.split('id="erp-h"')[1].split('</section>')[0];
+        assert.match(partner, /8×[\s\S]*Ulamex[\s\S]*8 → 1[\s\S]*Marketstal/);
+        assert.doesNotMatch(partner, /10 tys|10k/);
     });
 }
+
+test('Callback field accepts landlines and trailing spaces and rejects malformed numbers', () => {
+    const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+    const pattern = html.match(/id="lead-phone"[^>]+pattern="([^"]+)"/)[1];
+    const valid = new RegExp('^(?:' + pattern + ')$', 'v');
+    for (const phone of ['(22) 123 45 67', '+48 (22) 123 45 67 ', '500-000-000  ', '123456789012345']) assert.match(phone, valid);
+    for (const phone of ['(22) 1234', '(22) 12345678901234', '(22 123 45 67', '1234567a', '1234567\t', '1234567\n']) assert.doesNotMatch(phone, valid);
+});
 
 test('All eight service pages are linked, indexed and prerendered', () => {
     const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8');

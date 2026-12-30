@@ -1,4 +1,5 @@
 import { Body, Controller, HttpCode, HttpStatus, Logger, Post, ServiceUnavailableException, UseGuards } from '@nestjs/common';
+import { Transform } from 'class-transformer';
 import { Throttle } from '@nestjs/throttler';
 import { IsEmail, IsIn, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 import { CaptchaGuard } from '../chat/infrastructure/guards/captcha.guard';
@@ -17,7 +18,8 @@ export class LeadRequestDto {
 
     @IsOptional()
     @IsString()
-    @Matches(/^\+?[0-9](?:[ -]?[0-9]){6,14}$/)
+    @Transform(({ value }) => typeof value === 'string' && value.length <= 40 ? value.replace(/ +$/, '') : value)
+    @Matches(/^(?=(?:\D*\d){7,15}$)(?:\+?\d|(?:\+\d{1,3} ?)?\(\d{2,3}\))(?:[ \-]?\d)+$/)
     phone?: string;
 
     @IsString()

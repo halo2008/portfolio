@@ -52,7 +52,7 @@ const LeadForm: React.FC = () => {
         body: JSON.stringify({
           name: data.get('name'),
           email: data.get('email'),
-          phone: data.get('phone') || undefined,
+          phone: String(data.get('phone') || '').replace(/ +$/, '') || undefined,
           message: data.get('message'),
           service: service || undefined,
           language,
@@ -88,7 +88,7 @@ const LeadForm: React.FC = () => {
       <div className="field field--full">
         <label htmlFor="lead-phone">{form.phone}</label>
         <input id="lead-phone" type="tel" name="phone" autoComplete="tel"
-          pattern="\+?[0-9](?:(?: |-)?[0-9]){6,14}" aria-describedby="lead-phone-error" />
+          pattern="(?=(?:\D*\d){7,15} *$)(?:\+?\d|(?:\+\d{1,3} ?)?\(\d{2,3}\))(?:[ \-]?\d)+ *" aria-describedby="lead-phone-error" />
         <p className="field__error" id="lead-phone-error" hidden>{form.phoneError}</p>
       </div>
       <div className="field field--full">
