@@ -2,7 +2,16 @@ import { existsSync, readdirSync } from 'fs';
 import { join, posix, sep } from 'path';
 import { NextFunction, Request, Response } from 'express';
 
-const OTHER_HANDLERS = /^\/(api|metrics|lab|admin|socket\.io)(\/|$)/;
+const BACKEND = /^\/(api|metrics|socket\.io)(\/|$)/;
+const APP_PAGE = /^\/(lab|admin)\/?$/;
+
+const decodePath = (path: string): string => {
+    try {
+        return decodeURIComponent(path);
+    } catch {
+        return '';
+    }
+};
 
 export const staticNotFound = (root: string) => {
     const page = join(root, '404.html');
@@ -10,8 +19,10 @@ export const staticNotFound = (root: string) => {
 
     return (req: Request, res: Response, next: NextFunction): void => {
         const isPageRequest = req.method === 'GET' || req.method === 'HEAD';
-        const isKnownPage = !req.hostname.startsWith('api.') && (files.has(req.path) || files.has(posix.join(req.path, 'index.html')));
-        if (!files.size || !isPageRequest || OTHER_HANDLERS.test(req.path) || isKnownPage) {
+        const path = decodePath(req.path);
+        const isKnownPage = !req.hostname.startsWith('api.')
+            && (APP_PAGE.test(path) || files.has(path) || files.has(posix.join(path, 'index.html')));
+        if (!files.size || !isPageRequest || BACKEND.test(req.path) || isKnownPage) {
             next();
             return;
         }

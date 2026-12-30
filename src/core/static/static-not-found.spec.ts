@@ -20,11 +20,11 @@ describe('staticNotFound', () => {
 
     afterAll(() => { server.close(); });
 
-    it.each(['/', '/?utm_source=x', '/en', '/en/', '/robots.txt', '/lab', '/lab/x', '/admin', '/api/internal/status', '/metrics'])('passes %s on', async (path) => {
+    it.each(['/', '/?utm_source=x', '/en', '/en/', '/robots.txt', '/%65n/', '/lab', '/lab/', '/admin', '/api/internal/status', '/metrics'])('passes %s on', async (path) => {
         expect(await get(path)).toEqual({ status: 200, body: 'next' });
     });
 
-    it.each(['/missing', '/uslugi/missing/', '/labs', '/%E0%A4%A', '/..%2f..%2fetc/passwd'])('answers %s with the 404 page', async (path) => {
+    it.each(['/missing', '/lab/x', '/admin/x', '/uslugi/missing/', '/labs', '/%E0%A4%A', '/..%2f..%2fetc/passwd'])('answers %s with the 404 page', async (path) => {
         expect(await get(path)).toEqual({ status: 404, body: '404.html' });
     });
 
@@ -32,8 +32,8 @@ describe('staticNotFound', () => {
         const res = { status: jest.fn().mockReturnThis(), sendFile: jest.fn() } as any;
         const next = jest.fn();
         const visit = (path: string) => staticNotFound(root)({ method: 'GET', hostname: 'api.ks-infra.dev', path } as any, res, next);
-        visit('/');
-        expect(res.status).toHaveBeenCalledWith(404);
+        ['/', '/en/', '/lab', '/admin'].forEach(visit);
+        expect(res.status).toHaveBeenCalledTimes(4);
         expect(next).not.toHaveBeenCalled();
         visit('/api/internal/status');
         expect(next).toHaveBeenCalledTimes(1);
