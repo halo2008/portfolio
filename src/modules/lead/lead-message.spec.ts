@@ -1,6 +1,12 @@
 import { formatLeadMessage } from './lead-message';
 
 describe('formatLeadMessage', () => {
+    it('includes the callback line only when a phone is supplied', () => {
+        const lead = { name: 'Jan', email: 'jan@example.com', message: 'Proszę o kontakt' };
+        expect(formatLeadMessage(lead)).not.toContain('*Phone:*');
+        expect(formatLeadMessage({ ...lead, phone: '+48 500 000 000' })).toContain('*Phone:* +48 500 000 000');
+    });
+
     it('neutralises Slack control sequences in visitor input', () => {
         const text = formatLeadMessage({
             name: '<!channel>',

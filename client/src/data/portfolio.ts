@@ -413,7 +413,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 before: "I started at the machines: as a mechanic, operator and shift foreman in ceramics factories. That is why I start from how people work, not from technology. The systems I build take ",
                 facts: [
                     { value: "8×", label: "more regular customers per sales rep at Ulamex: up to 300, eight times more than before" },
-                    { value: "~10k zł", label: "for warehouse hardware at Ulamex, instead of about 1 m zł for an off-the-shelf WMS" },
+                    { value: "~10k zł", label: "for warehouse hardware at Ulamex" },
                     { value: "8 → 1", label: "tools in Marketstal's order handling, from import to goods receipt" }
                 ],
                 strong: "manual work",
@@ -465,10 +465,12 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             },
             call: {
                 title: "Tell me what you want to improve",
-                lead: "An app, automation, an integration or an ERP from letmework.ai: tell me how your team works today. I reply by email. The first 30 minutes are free.",
+                lead: "An app, automation, an integration or an ERP from letmework.ai: tell me how your team works today. I’ll call if you leave a number, or reply by email. The first 30 minutes are free.",
                 form: {
                     name: "Full name",
                     email: "Work email",
+                    phone: "Phone for a callback (optional)",
+                    phoneError: "Enter 7 to 15 digits. You can use spaces, hyphens and a leading +.",
                     service: "Subject of the call",
                     serviceOther: "Another subject",
                     analysis: "Free analysis of one process",
@@ -479,7 +481,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                     messageError: "Describe the problem in at least 10 characters.",
                     fix: "Fields to fix: {n}.",
                     sending: "Sending",
-                    sent: "Your request for a free call is in. I will reply by email.",
+                    sent: "Thanks for your enquiry. I’ll be in touch.",
                     failed: "Sending failed. Write to me directly:",
                     privacy: "I use the data from this form only to answer this enquiry."
                 }
@@ -934,7 +936,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 before: "Zaczynałem przy maszynach: jako mechanik, operator i mistrz zmiany w fabrykach ceramiki. Dlatego zaczynam od tego, jak pracują ludzie, a nie od technologii. Systemy, które buduję, zdejmują z ludzi ",
                 facts: [
                     { value: "8×", label: "więcej stałych klientów na handlowca w Ulamexie: do 300, osiem razy więcej niż wcześniej" },
-                    { value: "ok. 10 tys. zł", label: "za sprzęt do magazynu w Ulamexie, zamiast ok. 1 mln zł za gotowy WMS" },
+                    { value: "ok. 10 tys. zł", label: "za sprzęt do magazynu w Ulamexie" },
                     { value: "8 → 1", label: "narzędzi w obsłudze zamówienia w Marketstal, od importu po przyjęcie" }
                 ],
                 strong: "ręczną pracę",
@@ -986,10 +988,12 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             },
             call: {
                 title: "Opisz, co chcesz usprawnić",
-                lead: "Aplikacja, automatyzacja, integracja czy ERP z letmework.ai: opisz, jak dziś pracuje Twój zespół. Odpiszę mailem. Pierwsze 30 minut rozmowy jest bezpłatne.",
+                lead: "Aplikacja, automatyzacja, integracja czy ERP z letmework.ai: opisz, jak dziś pracuje Twój zespół. Jeśli podasz numer, oddzwonię. W innym przypadku odpiszę mailem. Pierwsze 30 minut rozmowy jest bezpłatne.",
                 form: {
                     name: "Imię i nazwisko",
                     email: "E-mail firmowy",
+                    phone: "Telefon, jeśli mam oddzwonić",
+                    phoneError: "Wpisz od 7 do 15 cyfr. Możesz użyć spacji, łączników i znaku + na początku.",
                     service: "Temat rozmowy",
                     serviceOther: "Inny temat",
                     analysis: "Bezpłatna analiza jednego procesu",
@@ -1000,7 +1004,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                     messageError: "Opisz problem, co najmniej 10 znaków.",
                     fix: "Pola do poprawy: {n}.",
                     sending: "Wysyłam",
-                    sent: "Twoja prośba o bezpłatną rozmowę dotarła. Odpiszę mailem.",
+                    sent: "Dziękuję za wiadomość. Skontaktuję się z Tobą.",
                     failed: "Nie udało się wysłać. Napisz bezpośrednio:",
                     privacy: "Dane z formularza wykorzystuję wyłącznie do odpowiedzi na to zapytanie."
                 }

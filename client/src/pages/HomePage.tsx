@@ -10,7 +10,7 @@ import { ERP_MOCKUP } from '../components/mockups/erpMockupData';
 import TrackerPhone from '../components/mockups/TrackerMockups';
 import { TRACKER_MOCKUP } from '../components/mockups/trackerMockupData';
 import { useLanguage } from '../LanguageContext';
-import { withSource } from '../lib/attribution';
+import { trackPhone, withSource } from '../lib/attribution';
 import { Photo, PhotoRow } from '../types';
 
 const KIT_SCRIPTS = ['/assets/system.js', '/assets/motion/motion.js', '/assets/layout/layout.js'];
@@ -149,7 +149,7 @@ const HomePage: React.FC = () => {
                     </nav>
                     <div className="nav__actions">
                         <a className="nav__link" href={withSource(nav.language.code === 'en' ? '/en/' : '/')} lang={nav.language.code} hrefLang={nav.language.code}>{nav.language.label}</a>
-                        <a className="btn btn--primary" href={tel}>{hero.callMe} {contact.phone}</a>
+                        <a className="btn btn--primary" href={tel} onClick={() => trackPhone(hero.title, 'header')}>{hero.callMe} {contact.phone}</a>
                     </div>
                     <button className="nav__toggle" type="button" aria-expanded="false" aria-label={home.meta.menu}>
                         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -167,7 +167,7 @@ const HomePage: React.FC = () => {
                                 <h1 id="hero-h">{hero.title}</h1>
                                 <p className="hero__lead">{hero.lead}</p>
                                 <div className="btn-row">
-                                    <a className="btn btn--primary" href={tel}>{hero.callMe} {contact.phone}</a>
+                                    <a className="btn btn--primary" href={tel} onClick={() => trackPhone(hero.title, 'hero')}>{hero.callMe} {contact.phone}</a>
                                     <a className="btn btn--secondary" href="#call" onClick={() => selectTopic(product.topic)}>{hero.erp}</a>
                                 </div>
                             </div>
@@ -320,6 +320,11 @@ const HomePage: React.FC = () => {
                                 <h2 id="call-h">{call.title}</h2>
                                 <p>{call.lead}</p>
                             </div>
+                        </div>
+                        <div className="lead-form span-6 start-7">
+                            <LeadForm />
+                        </div>
+                        <div className="span-6">
                             <p className="t-label">{process.title}</p>
                             <ol className="steps">
                                 {process.steps.map((step, index) => (
@@ -330,9 +335,6 @@ const HomePage: React.FC = () => {
                                 ))}
                             </ol>
                             <a className="link" href={mailto}>{contact.emailUrl}</a>
-                        </div>
-                        <div className="lead-form span-6 start-7">
-                            <LeadForm />
                         </div>
                     </div>
                 </section>
@@ -363,7 +365,7 @@ const HomePage: React.FC = () => {
                         <div className="span-2 footer__col">
                             <h3 className="footer__heading">{footer.columns[2]}</h3>
                             <ul>
-                                <li><a href={tel}>{contact.phone}</a></li>
+                                <li><a href={tel} onClick={() => trackPhone(hero.title, 'footer')}>{contact.phone}</a></li>
                                 <li><a href={linkedin} target="_blank" rel="noopener noreferrer">{contact.buttons.linkedin}</a></li>
                                 <li><a href={contact.githubUrl} target="_blank" rel="noopener noreferrer">{contact.buttons.github}</a></li>
                             </ul>

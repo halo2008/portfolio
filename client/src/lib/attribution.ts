@@ -33,6 +33,17 @@ const consented = (): boolean => {
     }
 };
 
+export const trackPhone = (service: string, placement: 'header' | 'hero' | 'footer' | 'example') => {
+    if (consented()) window.gtag?.('event', 'click_phone', { service, placement });
+};
+
+export const trackLead = () => {
+    if (consented()) window.gtag?.('event', 'generate_lead', {
+        lead_source: current.source ?? 'direct',
+        lead_campaign: current.campaign ?? '',
+    });
+};
+
 const readStored = (): Attribution | null => {
     if (!consented()) return null;
     try {

@@ -132,6 +132,8 @@ export interface HomeContent {
       message: string;
       nameError: string;
       emailError: string;
+      phone: string;
+      phoneError: string;
       messageError: string;
       fix: string;
       sending: string;

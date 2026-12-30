@@ -14,7 +14,7 @@ export const services: Service[] = [
     {
         path: '/uslugi/automatyzacja-hurtowni/', title: 'Automatyzacja hurtowni', preview: 'mailOrders',
         lead: 'Pomagam hurtowniom ograniczyć przepisywanie zamówień, dokumentów i wyników ważenia. Zaczynam od jednego procesu i programów, których już używacie, także Subiekta GT.',
-        example: 'W Ulamexie sprzęt do magazynu kosztował około 10 tys. zł zamiast około 1 mln zł za gotowy WMS. System obsługuje zespół 120 osób: zamówienia, magazyn z wagami i transport.',
+        example: 'W Ulamexie połączyłem wagi z systemem magazynowym. Wynik ważenia trafia do dokumentu dostawy, a magazynier nie musi przepisywać go z kwitu.',
         faq: [
             ['Od czego zacząć automatyzację w hurtowni?', 'Od czynności, którą zespół powtarza najczęściej. Zwykle jest to przepisywanie zamówień z maili, przyjęcie dostawy albo wydruk etykiet. Analiza jednego procesu jest bezpłatna.'],
             ['Czy trzeba wymienić Subiekta GT?', 'Nie. Subiekt może dalej prowadzić dokumenty, a zamówienia, magazyn i transport obsłuży nakładka. Wymaga ona dodatku Sfera i serwera w firmie. Subiekt nexo nie jest obsługiwany.'],

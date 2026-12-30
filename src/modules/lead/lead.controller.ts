@@ -1,6 +1,6 @@
 import { Body, Controller, HttpCode, HttpStatus, Logger, Post, ServiceUnavailableException, UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { IsEmail, IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsEmail, IsIn, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 import { CaptchaGuard } from '../chat/infrastructure/guards/captcha.guard';
 import { SlackService } from '../slack/slack.service';
 import { formatLeadMessage } from './lead-message';
@@ -14,6 +14,11 @@ export class LeadRequestDto {
     @IsEmail()
     @MaxLength(200)
     email!: string;
+
+    @IsOptional()
+    @IsString()
+    @Matches(/^\+?[0-9](?:[ -]?[0-9]){6,14}$/)
+    phone?: string;
 
     @IsString()
     @MinLength(10)
