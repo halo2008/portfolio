@@ -18,7 +18,9 @@
   #call .lead-form { grid-row: 1 / span 2; }
 }
 .lead-form { background: var(--surface); padding: var(--s-7); border-radius: var(--r-lg); }
-main > :is(#experience, #erp) { height: auto; min-height: 0; }
+@media (min-width: 1280px) { .hero--split:has(.hero__inbox) #hero-h { font-size: clamp(48px, 4vw, 58px); } }
+#experience > .wrap { display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 639px) { main > #erp { min-height: 0; height: auto; } }
 .facts > div { display: grid; gap: var(--s-2); align-content: start; }
 .steps { list-style: none; margin: var(--s-4) 0 var(--s-7); padding: 0; display: grid; gap: var(--s-4); }
 .steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }

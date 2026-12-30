@@ -390,7 +390,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 }
             },
             services: {
-                title: "How can I help?",
+                title: "Apps, automation and integrations",
                 lead: "Does your team copy data between tools? Do field staff have to call the office for updates? Let’s start with one task that slows you down.",
                 items: [
                     { title: "Web and mobile apps", text: "I build web dashboards and Android apps so field staff can check job details and update progress from a phone.", photo: { src: asset("assets/img/ai-office-automation.webp"), small: asset("assets/img/ai-office-automation-500.webp"), medium: asset("assets/img/ai-office-automation-960.webp"), alt: "A salesperson's hand on a mouse in front of a monitor listing orders from emails, some approved, some waiting", width: 1280, height: 853 } },
@@ -875,7 +875,7 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
             },
             hero: {
                 title: "Tworzę aplikacje, które ułatwiają prowadzenie firmy",
-                lead: "Buduję narzędzia do pracy w przeglądarce i na telefonie. Łączę systemy i wykorzystuję AI, żeby zespół mógł przestać przepisywać dane z dokumentów.",
+                lead: "Projektuję aplikacje webowe i mobilne. Łączę systemy i wdrażam AI do pracy z dokumentami.",
                 primary: "Wyślij zapytanie",
                 callMe: "Zadzwoń",
                 discuss: "Porozmawiajmy o projekcie",
@@ -908,11 +908,11 @@ export const PORTFOLIO_DATA: Record<'en' | 'pl', PortfolioContent> = {
                 }
             },
             services: {
-                title: "W czym mogę Ci pomóc?",
-                lead: "Zespół przepisuje dane między programami? Pracownicy w terenie czekają na informacje z biura? Zacznijmy od jednego zadania, które zabiera Wam czas.",
+                title: "Aplikacje, automatyzacja i integracje",
+                lead: "Przepisujecie dane między programami? Ekipa w terenie czeka na informacje z biura? Pokaż mi, gdzie tracicie czas.",
                 items: [
-                    { title: "Aplikacje internetowe i mobilne", text: "Tworzę panele do obsługi zleceń i aplikacje na Androida. Pracownik w terenie widzi szczegóły i zmienia status z telefonu.", photo: { src: asset("assets/img/ai-office-automation.webp"), small: asset("assets/img/ai-office-automation-500.webp"), medium: asset("assets/img/ai-office-automation-960.webp"), alt: "Dłoń handlowca na myszce przed monitorem z listą zamówień z maili, część zatwierdzona, część czeka", width: 1280, height: 853 } },
-                    { title: "Automatyzacja procesów i AI", text: "Automatyzuję odczyt danych z maili i plików PDF. Buduję asystentów AI, którzy szukają odpowiedzi w dokumentach firmy.", photo: { src: asset("assets/img/photo-f63536476.webp"), small: asset("assets/img/photo-f63536476-500.webp"), medium: asset("assets/img/photo-f63536476-960.webp"), alt: "Regały archiwum z opisanymi pudłami dokumentów", width: 1280, height: 903 } },
+                    { title: "Aplikacje internetowe i mobilne", text: "Biuro przydziela zlecenia w przeglądarce. Pracownik w terenie aktualizuje ich status z telefonu.", photo: { src: asset("assets/img/ai-office-automation.webp"), small: asset("assets/img/ai-office-automation-500.webp"), medium: asset("assets/img/ai-office-automation-960.webp"), alt: "Dłoń handlowca na myszce przed monitorem z listą zamówień z maili, część zatwierdzona, część czeka", width: 1280, height: 853 } },
+                    { title: "Automatyzacja procesów i AI", text: "Automatyzuję odczyt maili i plików PDF. Tworzę asystentów AI, którzy przeszukują dokumenty firmy.", photo: { src: asset("assets/img/photo-f63536476.webp"), small: asset("assets/img/photo-f63536476-500.webp"), medium: asset("assets/img/photo-f63536476-960.webp"), alt: "Regały archiwum z opisanymi pudłami dokumentów", width: 1280, height: 903 } },
                     { title: "DevOps i Google Cloud", text: "Konfiguruję automatyczne wdrożenia, monitoring i kopie zapasowe. Pracuję z Dockerem, Kubernetes i CI/CD.", photo: { src: asset("assets/img/photo-f6212692-960.webp"), small: asset("assets/img/photo-f6212692-500.webp"), medium: asset("assets/img/photo-f6212692-960.webp"), alt: "Rzędy szaf serwerowych w jasnej hali centrum danych", width: 960, height: 640 } },
                     { title: "Integracje API i urządzenia IoT", text: "Łączę aplikacje przez API. Podłączam też wagi, kamery i drukarki etykiet, żeby dane trafiały prosto do systemu.", photo: { src: asset("assets/img/photo-f192577777.webp"), small: asset("assets/img/photo-f192577777-500.webp"), medium: asset("assets/img/photo-f192577777-960.webp"), alt: "Panel dotykowy sterowania zamontowany na stalowej szafie maszyny", width: 1280, height: 852 } }
                 ]

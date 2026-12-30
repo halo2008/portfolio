@@ -221,7 +221,7 @@ const HomePage: React.FC = () => {
                     </div>
                 </section>
 
-                <section className="section" id="experience" aria-labelledby="experience-h">
+                <section className="section bg-dots" id="experience" aria-labelledby="experience-h">
                     <div className="wrap">
                         <div className="section-head">
                             <h2 id="experience-h">{statement.title}</h2>
