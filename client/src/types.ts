@@ -111,7 +111,7 @@ export interface HomeContent {
     hints: string[];
     language: { label: string; code: Language };
   };
-  hero: { title: string; lead: string; primary: string; secondary: string; inbox: Inbox };
+  hero: { title: string; lead: string; primary: string; callMe: string; erp: string; inbox: Inbox };
   services: { title: string; lead: string; items: PhotoRow[] };
   product: { title: string; lead: string; tabs: string[]; trackerTitle: string; trackerText: string; cta: string; topic: string; subiekt: string };
   statement: { label: string; before: string; strong: string; after: string; facts: { label: string; value: string }[] };
@@ -128,6 +128,7 @@ export interface HomeContent {
       service: string;
       serviceOther: string;
       analysis: string;
+      app: string;
       message: string;
       nameError: string;
       emailError: string;
@@ -224,6 +225,7 @@ export interface PortfolioContent {
     };
     linkedinUrl: string;
     githubUrl: string;
+    phone: string;
     emailUrl: string;
   };
   aiChat: {

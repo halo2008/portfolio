@@ -4,6 +4,8 @@ import { LanguageProvider } from './LanguageContext';
 import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3';
 
 // Pages
+import ServicePage from './pages/ServicePage';
+import { services } from './data/services';
 import HomePage from './pages/HomePage';
 import SubiektPage from './pages/SubiektPage';
 
@@ -22,6 +24,7 @@ const AppContent: React.FC = () => {
     <Router>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        {services.map(service => <Route key={service.path} path={service.path} element={<ServicePage service={service} />} />)}
         <Route path="/en" element={<HomePage />} />
         <Route path="/nakladka-subiekt-gt" element={<SubiektPage />} />
 
@@ -51,6 +54,10 @@ const AppContent: React.FC = () => {
 };
 
 function App() {
+  // Service pages link to the form on the home page and have no captcha consumers.
+  if (window.location.pathname.startsWith('/uslugi/')) {
+    return <LanguageProvider><AppContent /></LanguageProvider>;
+  }
   return (
     <GoogleReCaptchaProvider
       reCaptchaKey={import.meta.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "PLACEHOLDER_SITE_KEY"}

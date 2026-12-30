@@ -217,3 +217,7 @@ footer.closing > .wrap { height: auto; }
 .aichat__md :is(th, td) { padding: 4px 8px; border: 1px solid var(--line); text-align: left; }
 .aichat__plain { white-space: pre-wrap; }
 @media (max-width: 639px) { :is(#moduly, #wymagania) .frame--fill { height: 240px; } }
+
+@media (max-width: 899px) { .service-calls { display: none; } }
+#projekt .faq > .btn-row { margin-block: var(--s-5); }
+.hero__window .preview__stage { gap: 24px; }

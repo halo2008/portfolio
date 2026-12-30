@@ -9,7 +9,7 @@ import { TRACKER_MOCKUP } from './mockups/trackerMockupData';
 export const PREVIEW_KEYS = ['cloud', 'weighbridge', 'mailOrders', 'crmApp', 'labels', 'offers'] as const;
 export type PreviewKey = typeof PREVIEW_KEYS[number];
 
-const renderPreview = (key: PreviewKey, language: Language): React.ReactNode => {
+export const renderPreview = (key: PreviewKey, language: Language): React.ReactNode => {
     switch (key) {
         case 'cloud': return <CloudMock language={language} />;
         case 'crmApp': return <TrackerPhone screen="crmClient" data={TRACKER_MOCKUP[language]} />;

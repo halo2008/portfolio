@@ -109,10 +109,8 @@ const AIChat: React.FC = () => {
     }
 
     const socket = socketRef.current;
-    if (!socket?.connected) {
-      console.warn('WebSocket not connected');
-      return;
-    }
+    if (!socket) return;
+    if (!socket.connected) socket.connect();
 
     const userMsg: ChatMessage = { role: 'user', text: input, timestamp: new Date() };
     setMessages(prev => [...prev, userMsg]);

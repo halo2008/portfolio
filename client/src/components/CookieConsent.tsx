@@ -34,6 +34,13 @@ const CookieConsent: React.FC = () => {
 
     useEffect(() => {
         if (decision) applyDecision(decision);
+        if (decision === 'granted') {
+            const tag = document.querySelector<HTMLScriptElement>('script[data-analytics]');
+            if (tag?.dataset.analytics && !tag.src) {
+                window.gtag?.('config', new URL(tag.dataset.analytics).searchParams.get('id'));
+                tag.src = tag.dataset.analytics;
+            }
+        }
     }, [decision]);
 
     useEffect(() => {

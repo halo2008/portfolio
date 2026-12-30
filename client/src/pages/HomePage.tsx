@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { services } from '../data/services';
 import AIChat from '../components/AIChat';
 import CookieConsent from '../components/CookieConsent';
 import LeadForm from '../components/LeadForm';
@@ -23,7 +24,15 @@ const ERP_SCREENS = [ErpPipeline, ErpPicking, ErpTracking, ErpAssistant];
 const PHONE_SCREENS = ['lemyConfirm', 'calls'] as const;
 const THIRD_SIZES = '(max-width: 1023px) 100vw, (min-width: 1280px) 720px, 420px';
 
-const loadKit = () => {
+export const ServiceLinks = ({ current }: { current?: string }) => (
+    <nav className="footer__nav" style={{ borderTop: 0 }} aria-label="Zakres usług">
+        {services.filter(item => item.path !== current).map(item =>
+            <a key={item.path} href={withSource(item.path)}>{item.title}</a>
+        )}
+    </nav>
+);
+
+export const loadKit = () => {
     if (document.querySelector('script[data-kit]')) return;
     KIT_SCRIPTS.forEach(src => {
         const script = document.createElement('script');
@@ -93,14 +102,16 @@ const HomePage: React.FC = () => {
     const { home, contact, name } = content;
     const { nav, hero, services, product, statement, process, work, faq, about, call, close, footer } = home;
     const [preview, setPreview] = useState<number | null>(null);
+    const tel = `tel:${contact.phone.replaceAll(" ", "")}`;
     const mailto = `mailto:${contact.emailUrl}`;
     const linkedin = `https://${contact.linkedinUrl}`;
 
     useEffect(() => {
         document.documentElement.lang = language;
         document.title = home.meta.title;
+        if (new URLSearchParams(location.search).get('topic') === 'erp') selectTopic(product.topic);
         loadKit();
-    }, [language, home.meta.title]);
+    }, [language, home.meta.title, product.topic]);
 
     return (
         <>
@@ -138,7 +149,7 @@ const HomePage: React.FC = () => {
                     </nav>
                     <div className="nav__actions">
                         <a className="nav__link" href={withSource(nav.language.code === 'en' ? '/en/' : '/')} lang={nav.language.code} hrefLang={nav.language.code}>{nav.language.label}</a>
-                        <a className="btn btn--primary" href="#call">{hero.primary}</a>
+                        <a className="btn btn--primary" href={tel}>{hero.callMe} {contact.phone}</a>
                     </div>
                     <button className="nav__toggle" type="button" aria-expanded="false" aria-label={home.meta.menu}>
                         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -156,8 +167,8 @@ const HomePage: React.FC = () => {
                                 <h1 id="hero-h">{hero.title}</h1>
                                 <p className="hero__lead">{hero.lead}</p>
                                 <div className="btn-row">
-                                    <a className="btn btn--primary" href="#call">{hero.primary}</a>
-                                    <a className="btn btn--secondary" href="#work">{hero.secondary}</a>
+                                    <a className="btn btn--primary" href={tel}>{hero.callMe} {contact.phone}</a>
+                                    <a className="btn btn--secondary" href="#call" onClick={() => selectTopic(product.topic)}>{hero.erp}</a>
                                 </div>
                             </div>
                             <div className="hero__media hero__inbox span-6 start-7">
@@ -352,6 +363,7 @@ const HomePage: React.FC = () => {
                         <div className="span-2 footer__col">
                             <h3 className="footer__heading">{footer.columns[2]}</h3>
                             <ul>
+                                <li><a href={tel}>{contact.phone}</a></li>
                                 <li><a href={linkedin} target="_blank" rel="noopener noreferrer">{contact.buttons.linkedin}</a></li>
                                 <li><a href={contact.githubUrl} target="_blank" rel="noopener noreferrer">{contact.buttons.github}</a></li>
                             </ul>
@@ -363,6 +375,7 @@ const HomePage: React.FC = () => {
                             </ul>
                         </div>
                     </div>
+                    {language === 'pl' && <ServiceLinks />}
                     <div className="footer__legal">
                         <span>&copy; {new Date().getFullYear()} {name}</span>
                         <a className="credits" href="/credits.html">{footer.credits}</a>
