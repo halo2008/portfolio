@@ -7,7 +7,6 @@ import {
   OnGatewayDisconnect,
 } from '@nestjs/websockets';
 import { Logger, Inject } from '@nestjs/common';
-import { ThrottlerStorage } from '@nestjs/throttler';
 import { IncomingMessage } from 'http';
 import { Socket } from 'socket.io';
 import { ChatWithAdminKnowledgeUseCase } from '../../application/use-cases/chat-with-admin-knowledge.use-case';
@@ -65,6 +64,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect, Ch
 
   private readonly logger = new Logger(ChatGateway.name);
   private readonly inactivityTimeouts = new Map<string, NodeJS.Timeout>();
+  private readonly rateWindows = new Map<string, { count: number; resetAt: number }>();
   // Aggressive 30-second timeout to save costs since this is just a CV demo
   private readonly IDLE_TIMEOUT_MS = 30 * 1000; // 30 seconds
 
@@ -74,7 +74,6 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect, Ch
     private readonly persistence: FirestorePersistenceAdapter,
     private readonly notifier: SlackNotificationAdapter,
     @Inject(TELEMETRY_PORT) private readonly telemetry: TelemetryPort,
-    @Inject(ThrottlerStorage) private readonly throttlerStorage: ThrottlerStorage,
   ) { }
 
   sendMessageToClient(socketId: string, payload: { sender: string; message: string }): void {
@@ -115,6 +114,18 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect, Ch
     this.inactivityTimeouts.set(client.id, timeout);
   }
 
+  private isRateLimited(ip: string): boolean {
+    const now = Date.now();
+    for (const [key, { resetAt }] of this.rateWindows) {
+      if (resetAt > now) break;
+      this.rateWindows.delete(key);
+    }
+    const window = this.rateWindows.get(ip) ?? { count: 0, resetAt: now + MINUTE_MS };
+    window.count += 1;
+    this.rateWindows.set(ip, window);
+    return window.count > MESSAGES_PER_MINUTE;
+  }
+
   @SubscribeMessage('messageToServer')
   async handleMessage(
     @MessageBody() payload: unknown,
@@ -128,10 +139,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect, Ch
     }
 
     try {
-      const { isBlocked } = await this.throttlerStorage.increment(
-        `chat-ws:${clientIp(client)}`, MINUTE_MS, MESSAGES_PER_MINUTE, MINUTE_MS, 'chat-ws',
-      );
-      if (isBlocked) {
+      if (this.isRateLimited(clientIp(client))) {
         client.emit('messageToClient', { sender: 'System', message: 'Too many messages. Please try again in a minute.' });
         return;
       }

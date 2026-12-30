@@ -1,11 +1,9 @@
-import { ThrottlerStorageService } from '@nestjs/throttler';
 import { ChatGateway } from './chat.gateway';
 
 describe('ChatGateway limits', () => {
   const originalEnv = process.env;
   const execute = jest.fn();
   const fetchMock = jest.fn();
-  let storage: ThrottlerStorageService;
   let gateway: ChatGateway;
 
   const clientFrom = (forwardedFor: string) => ({
@@ -21,13 +19,11 @@ describe('ChatGateway limits', () => {
     fetchMock.mockReset().mockResolvedValue({ json: async () => ({ success: true, score: 0.9 }) });
     global.fetch = fetchMock;
     execute.mockReset().mockResolvedValue({ response: 'ok', timings: { searchMs: 1, llmMs: 1 } });
-    storage = new ThrottlerStorageService();
     gateway = new ChatGateway(
       { execute } as any,
       { isHumanMode: async () => false, getThreadBySocketId: async () => 'thread', saveMessage: jest.fn() } as any,
       { logUserMessage: jest.fn(), logAiResponse: jest.fn() } as any,
       { observeVectorSearchLatency: jest.fn(), observeLlmLatency: jest.fn(), incrementLlmRequests: jest.fn() } as any,
-      storage,
     );
   });
 
@@ -72,5 +68,25 @@ describe('ChatGateway limits', () => {
 
     await gateway.handleMessage(valid, clientFrom('198.51.100.8'));
     expect(execute).toHaveBeenCalledTimes(11);
+  });
+
+  it('expires each address on its own and forgets idle ones', async () => {
+    const send = async (ip: string, times: number) => {
+      for (let i = 0; i < times; i++) await gateway.handleMessage(valid, clientFrom(ip));
+    };
+    await send('198.51.100.7', 11);
+    jest.advanceTimersByTime(50_000);
+    await send('198.51.100.8', 10);
+    jest.advanceTimersByTime(11_000);
+    await send('198.51.100.7', 1);
+    expect(execute).toHaveBeenCalledTimes(21);
+
+    jest.advanceTimersByTime(59_000);
+    await send('198.51.100.8', 1);
+    expect(execute).toHaveBeenCalledTimes(22);
+
+    jest.advanceTimersByTime(60_000);
+    await send('198.51.100.9', 1);
+    expect((gateway as any).rateWindows.size).toBe(1);
   });
 });
